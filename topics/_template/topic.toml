@@ -1,0 +1,30 @@
+# Isolated per-topic workspace template (research.topic-workspace.v1).
+# Instantiate via: just init-topic <domain> <slug> "<question>"
+schema_version = "research.topic-workspace.v1"
+topic_slug = "replace-with-topic-slug"
+domain = "general-universal"
+topic_pack_id = "general-universal"
+topic_pack_sha256 = ""
+decision_lens = "custom_rubric_v1"
+query_shape = "comparative_pareto"
+isolation_mode = "local_isolated"
+ecosystem_boundary = "ecosystem2-non-trading"
+mac_broker_ports = 0
+zero_scraping_bypass = true
+git_remotes_allowed = 0
+
+[paths]
+brief = "brief.toml"
+evidence_dir = "evidence"
+warc_dir = "evidence/warc"
+lancedb_dir = "evidence/lancedb"
+duckdb_path = "evidence/duckdb/landscape.duckdb"
+cbm_cache_dir = ".cache/cbm"
+runs_dir = "runs"
+landscape_dir = "landscape"
+rejected_log = "landscape/rejected_log.json"
+mcp_local_file = ".mcp.local.json"
+
+[index]
+xerj_url = "http://127.0.0.1:9200"
+xerj_prefix = "rh-topic-replace-with-topic-slug"

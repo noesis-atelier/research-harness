@@ -129,3 +129,33 @@ def test_cli_seal_and_verify_manifest_roundtrip(tmp_path: Path, capsys: object) 
     assert cli.main(["--root", str(tmp_path), "verify-manifest"]) == 0
     lock_obj = json.loads((tmp_path / LOCK_FILENAME).read_text(encoding="utf-8"))
     assert lock_obj["schema_version"] == "research.ecosystem-manifest-lock.v1"
+
+
+def test_dependabot_safe_lock_excludes_uv_lock_and_tracks_topic_template(tmp_path: Path) -> None:
+    _make_mini_repo(tmp_path)
+    tpl = tmp_path / "topics" / "_template" / "landscape"
+    tpl.mkdir(parents=True)
+    (tmp_path / "topics" / "_template" / "topic.toml").write_text('topic_slug = "x"\n', "utf-8")
+    (tmp_path / "topics" / "_template" / "brief.toml").write_text('schema_version = "1"\n', "utf-8")
+    (tpl / "rejected_log.json").write_text('{"rejected_candidates": []}\n', "utf-8")
+    (tmp_path / "uv.lock").write_text(
+        'version = 1\n[[package]]\nname = "lancedb"\nversion = "0.42.1"\n', "utf-8"
+    )
+    lock_obj = seal_manifest(tmp_path)
+    assert "uv.lock" not in lock_obj["file_hashes"]
+    assert "topics/_template/topic.toml" in lock_obj["file_hashes"]
+    assert "topics/_template/brief.toml" in lock_obj["file_hashes"]
+    assert "topics/_template/landscape/rejected_log.json" in lock_obj["file_hashes"]
+    # Dependabot bumps uv.lock to a newer safe version -> lockfile stays green!
+    (tmp_path / "uv.lock").write_text(
+        'version = 1\n[[package]]\nname = "lancedb"\nversion = "0.43.0"\n', "utf-8"
+    )
+    report, errs = verify_manifest(tmp_path, check_lock=True)
+    assert errs == []
+    assert report["ok"] is True
+    # But a vulnerable or banned package in uv.lock is STILL caught by audit_uv_lock!
+    (tmp_path / "uv.lock").write_text(
+        'version = 1\n[[package]]\nname = "lancedb"\nversion = "0.41.0"\n', "utf-8"
+    )
+    _, vuln_errs = verify_manifest(tmp_path, check_lock=True)
+    assert any("security floor violated" in e for e in vuln_errs)

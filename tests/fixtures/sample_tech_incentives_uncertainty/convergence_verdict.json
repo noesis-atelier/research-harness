@@ -1,0 +1,74 @@
+{
+  "schema_version": "research.convergence-verdict.v1",
+  "run_id": "2026-12-30T1300Z-tech-incentives-ny-cleantech",
+  "topic_pack_id": "tech-incentives",
+  "domain": "tech-incentives",
+  "decision_lens": "eligibility_roi_v1",
+  "terminal_state": "CONVERGED_WITH_UNCERTAINTY",
+  "requires_pit": false,
+  "mac_broker_ports": 0,
+  "zero_scraping_bypass": true,
+  "stc_leak_count": 0,
+  "facets": {
+    "required_total": 3,
+    "required_covered": 3,
+    "optional_total": 1,
+    "optional_covered": 1
+  },
+  "stopping": {
+    "rounds_completed": 3,
+    "max_rounds": 6,
+    "delta_i_history": [
+      0.58,
+      0.04,
+      0.02
+    ],
+    "kendall_tau": null,
+    "chao1_recall": 0.94,
+    "safe_zero_yield_streak": 2,
+    "budget_exhausted": false
+  },
+  "grounding": {
+    "critical_claims_total": 3,
+    "critical_claims_triangulated": 3,
+    "tier3_only_critical_claims": 0,
+    "provenance_cycles": 0,
+    "disconfirmation_query_ratio": 0.375,
+    "required_facets_with_disconfirmation": 3,
+    "citation_precision_fact": 1.0,
+    "strict_hallucination_rate": 0.0,
+    "necessary_fact_recall": 1.0,
+    "unlinked_report_claims": 0
+  },
+  "contradictions": {
+    "suppressed": 0,
+    "unresolved_critical": 1,
+    "total": 1
+  },
+  "freshness": {
+    "ttl_violations": 0,
+    "pit_enforced": true,
+    "pit_violations": 0
+  },
+  "review": {
+    "researcher_families": [
+      "anthropic"
+    ],
+    "verifier_family": "openai",
+    "skeptic_family": "google",
+    "arbiter_family": "openai",
+    "same_family_waiver_permitted": false,
+    "cold_start": true,
+    "blind_skeptic": true,
+    "fix_rounds": 0,
+    "p0": 0,
+    "p1": 0
+  },
+  "artifact_sha256": {
+    "brief": "c34abf187ed1a0e8de86b7223b52c4bcbe1d4d0806c0a259bd708614ab8bde5b",
+    "evidence_ledger": "d70a5890770ac98fe40926b78a7c3090328b53775f0f192715d3db053c7da307",
+    "claim_graph": "f75025e5a35cfacdfba0436bfa88b44ede76fdbd5804f41d390583eccaef372c",
+    "contradictions": "306ad847f0882e8b0f4cd1e82a2c7b9ab0d4bd2a7e0f58e8981c56af59aad1e3",
+    "convergence_report": "96f50fbf8db3e4406f86b3c2c5decf9975f58c3722780e7d6b0e7de0c47926ff"
+  }
+}

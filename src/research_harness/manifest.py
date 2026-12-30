@@ -15,11 +15,13 @@ from research_harness.models import EcosystemManifest
 LOCK_FILENAME = "RESEARCH_ECOSYSTEM_MANIFEST.lock.json"
 MANIFEST_FILENAME = "RESEARCH_ECOSYSTEM_MANIFEST.toml"
 UPSTREAM_MAP_FILENAME = "upstream-map.toml"
+_TPL = "topics/_template"
 TRACKED_PATTERNS = (
     (MANIFEST_FILENAME, UPSTREAM_MAP_FILENAME, "AGENTS.md", "CLAUDE.md", "REVIEW.md")
-    + ("UPSTREAM_SKILLS_LOCK.json", "pyproject.toml", "mise.toml", "uv.lock")
+    + ("UPSTREAM_SKILLS_LOCK.json", "pyproject.toml", "mise.toml")
     + ("src/research_harness/*.py", "connectors/*.py", "packs/*/topic-pack.toml")
     + ("policy/*.rego", "rules/*.yml", "docs/adr/ADR-*.md", "docs/adr/CATALOG.md")
+    + (f"{_TPL}/topic.toml", f"{_TPL}/brief.toml", f"{_TPL}/landscape/rejected_log.json")
 )
 
 

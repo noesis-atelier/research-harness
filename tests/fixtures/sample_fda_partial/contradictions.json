@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "2026-12-30T1400Z-fda-glp1-oral-landscape",
+  "skeptic_model": "gemini-4-neon",
+  "skeptic_family": "google",
+  "contradictions": [
+    {
+      "conflict_id": "X-0001",
+      "claim_ids": ["C-0001"],
+      "conflict_type": "methodological",
+      "severity": "minor",
+      "position_a": {
+        "summary": "Posted Phase 3 RCTs demonstrate high internal validity for primary glycemic endpoints.",
+        "steelman_argument": "Large multi-center Phase 3 trials with adjudicated endpoints support Moderate-to-High GRADE certainty for glycemic efficacy.",
+        "evidence_ids": ["E-0001", "E-0002"],
+        "highest_source_tier": 0
+      },
+      "position_b": {
+        "summary": "Two completed Phase 2 cohorts lack posted ClinicalTrials.gov results, warranting publication-bias downgrade.",
+        "steelman_argument": "Missing summary results on completed dose-ranging cohorts justify a -1 GRADE downgrade for publication bias.",
+        "evidence_ids": ["E-0003"],
+        "highest_source_tier": 0
+      },
+      "disconfirmation_query_ids": ["Q-0003"],
+      "status": "RESOLVED",
+      "resolution_basis": "Applied GRADE -1 publication-bias downgrade to Moderate certainty pending missing Phase 2 result postings.",
+      "decision_sensitivity_impact": "Caps overall efficacy certainty at Moderate rather than High.",
+      "suppressed": false
+    }
+  ]
+}

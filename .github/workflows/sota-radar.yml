@@ -1,0 +1,70 @@
+# research-harness — Weekly & PR Continuous SOTA, SPDX & Deprecation Radar
+name: research-harness — SOTA Radar
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - "upstream-map.toml"
+      - "RESEARCH_ECOSYSTEM_MANIFEST.toml"
+      - "pyproject.toml"
+      - "uv.lock"
+      - "packs/**"
+
+concurrency:
+  group: research-harness-sota-radar-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions: {}
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  sota-radar:
+    name: SOTA, SPDX, SBOM & Runtime Doctor Audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Harden runner (egress audit)
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.14.0"
+          checksum: "5ef099434875a9c9178db4c6d058b829f9b0619aaf9258ee38dec848acc216b9"
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+
+      - name: Set up locked Python and pinned CLIs via mise
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          version: "2026.12.10"
+          install_args: "python ast-grep opa osv-scanner syft gitleaks yq"
+
+      - name: Sync locked environment (dev group)
+        run: |
+          uv lock --check
+          uv sync --python 3.13.18 --python-preference only-system --locked --all-groups --no-progress
+
+      - name: Generate CycloneDX SBOM and run SOTA radar audit
+        run: |
+          syft dir:. --exclude './.venv/**' -o cyclonedx-json=research-harness-sbom.cdx.json
+          uv run --no-sync python -m connectors.sota_radar --root . --sbom research-harness-sbom.cdx.json
+
+      - name: Run upstream SOTA runtime doctor
+        run: uv run --no-sync python -m connectors.landscape_pipeline doctor --root .

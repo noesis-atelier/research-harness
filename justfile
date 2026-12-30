@@ -22,11 +22,13 @@ security:
     ZIZMOR_OFFLINE=true zizmor --offline --strict-collection --persona=pedantic .
     osv-scanner scan source --config .github/osv-scanner.toml --lockfile uv.lock
     gitleaks dir --redact --ignore-gitleaks-allow --config .gitleaks.toml --no-banner --no-color .
+    uv run --no-sync python -m connectors.sota_radar --root .
 
 manifest:
     uv run --no-sync python -m research_harness.cli verify-manifest
     uv run --no-sync python -m research_harness.cli validate-pack --all
     uv run --no-sync python -m research_harness.cli sync-workers
+    uv run --no-sync python -m connectors.topic_workspace verify --root . topics/_template
 
 docs:
     uv run --no-sync zensical build --clean --strict
@@ -46,6 +48,30 @@ sync-workers:
 
 new-campaign domain slug:
     uv run --no-sync python -m research_harness.cli init-campaign --domain "{{domain}}" --slug "{{slug}}"
+
+init-topic domain slug question="Define landscape question":
+    uv run --no-sync python -m connectors.topic_workspace init --root . --domain "{{domain}}" --slug "{{slug}}" --question "{{question}}"
+
+init-airgapped-topic domain slug question="Define landscape question":
+    uv run --no-sync python -m connectors.topic_workspace init --root . --domain "{{domain}}" --slug "{{slug}}" --question "{{question}}" --airgapped
+
+render-mcp topic_dir:
+    uv run --no-sync python -m connectors.topic_workspace render-mcp --root . "{{topic_dir}}"
+
+verify-topic topic_dir:
+    uv run --no-sync python -m connectors.topic_workspace verify --root . "{{topic_dir}}"
+
+index-topic topic_dir:
+    uv run --no-sync python -m connectors.landscape_pipeline index "{{topic_dir}}"
+
+audit-topic topic_dir:
+    uv run --no-sync python -m connectors.landscape_pipeline audit --root . "{{topic_dir}}"
+
+doctor:
+    uv run --no-sync python -m connectors.landscape_pipeline doctor --root .
+
+audit-sota:
+    uv run --no-sync python -m connectors.sota_radar --root .
 
 eval-verdict run_dir:
     uv run --no-sync python -m research_harness.cli eval-verdict "{{run_dir}}/convergence_verdict.json"

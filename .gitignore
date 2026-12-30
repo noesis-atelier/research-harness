@@ -40,3 +40,11 @@ fnox.local.toml
 # OS & generated SBOMs
 .DS_Store
 *.cdx.json
+
+# Per-topic isolated local workspaces (only topics/README.md & topics/_template/ are tracked in public hub)
+topics/*
+!topics/README.md
+!topics/_template/
+!topics/_template/**
+.mcp.local.json
+research-harness-sbom.cdx.json

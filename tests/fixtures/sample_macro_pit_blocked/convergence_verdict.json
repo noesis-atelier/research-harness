@@ -1,0 +1,73 @@
+{
+  "schema_version": "research.convergence-verdict.v1",
+  "run_id": "2026-12-15T2100Z-macro-pit-cpi-edgar-audit",
+  "topic_pack_id": "macro-public-filings",
+  "domain": "macro-public-filings",
+  "decision_lens": "pit_falsification_v1",
+  "terminal_state": "BLOCKED",
+  "requires_pit": true,
+  "mac_broker_ports": 0,
+  "zero_scraping_bypass": true,
+  "stc_leak_count": 0,
+  "facets": {
+    "required_total": 3,
+    "required_covered": 3,
+    "optional_total": 0,
+    "optional_covered": 0
+  },
+  "stopping": {
+    "rounds_completed": 2,
+    "max_rounds": 6,
+    "delta_i_history": [
+      0.55,
+      0.25
+    ],
+    "kendall_tau": null,
+    "chao1_recall": null,
+    "safe_zero_yield_streak": 0,
+    "budget_exhausted": false
+  },
+  "grounding": {
+    "critical_claims_total": 2,
+    "critical_claims_triangulated": 2,
+    "tier3_only_critical_claims": 0,
+    "provenance_cycles": 0,
+    "disconfirmation_query_ratio": 0.4,
+    "required_facets_with_disconfirmation": 2,
+    "citation_precision_fact": 1.0,
+    "strict_hallucination_rate": 0.0,
+    "necessary_fact_recall": 1.0,
+    "unlinked_report_claims": 0
+  },
+  "contradictions": {
+    "suppressed": 0,
+    "unresolved_critical": 1,
+    "total": 1
+  },
+  "freshness": {
+    "ttl_violations": 0,
+    "pit_enforced": true,
+    "pit_violations": 2
+  },
+  "review": {
+    "researcher_families": [
+      "anthropic"
+    ],
+    "verifier_family": "openai",
+    "skeptic_family": "google",
+    "arbiter_family": "openai",
+    "same_family_waiver_permitted": false,
+    "cold_start": true,
+    "blind_skeptic": true,
+    "fix_rounds": 0,
+    "p0": 1,
+    "p1": 1
+  },
+  "artifact_sha256": {
+    "brief": "1817e49f50b7a8a4a67f78b031e4b78f96bc3520df51d8fa12ca7e3e11e95c77",
+    "evidence_ledger": "e530443792fe96694472c2502ae5426952370788897b22d118c600423d006461",
+    "claim_graph": "94631b22860624eba4cf965ee72f9cba015e25ef208de4ded8559cf1abd4456b",
+    "contradictions": "926ae8d577d5b5f54d3ac1cce8155d141fb42f9b1b3572b37179edf703055b81",
+    "convergence_report": "66bb59b399a5ccf00700c42b8b0829358a5ce8def47a40ed79f515e3ce47543d"
+  }
+}

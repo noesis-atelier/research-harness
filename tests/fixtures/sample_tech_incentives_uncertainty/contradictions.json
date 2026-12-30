@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "2026-12-30T1300Z-tech-incentives-ny-cleantech",
+  "skeptic_model": "gemini-4-neon",
+  "skeptic_family": "google",
+  "contradictions": [
+    {
+      "conflict_id": "X-0001",
+      "claim_ids": ["C-0002"],
+      "conflict_type": "interpretive",
+      "severity": "critical",
+      "position_a": {
+        "summary": "Interim IRS Notice 2026-15 safe harbor permits Sec 48E credit claims alongside NY ESD Excelsior on segregated non-grant wages.",
+        "steelman_argument": "Segregating payroll cost pools under Sec 41(d)(4)(H) and documenting domestic component BOM under Notice 2026-15 preserves federal + NY state stacking eligibility.",
+        "evidence_ids": ["E-0003", "E-0004"],
+        "highest_source_tier": 0
+      },
+      "position_b": {
+        "summary": "Pending final Treasury PFE regulations and NY ESD 50% federal-credit caps may trigger 10-year recapture if sub-tier supply chain components fail final PFE tracing.",
+        "steelman_argument": "Until Treasury issues final PFE material-assistance rules, aggressive stacking of Sec 48E with NYSERDA cost-share grants carries unresolved recapture exposure.",
+        "evidence_ids": ["E-0003", "E-0005"],
+        "highest_source_tier": 0
+      },
+      "disconfirmation_query_ids": ["Q-0003", "Q-0005"],
+      "status": "UNRESOLVED_DISAGREEMENT",
+      "resolution_basis": "Final Treasury PFE material-assistance regulations remain unpublished as of 2026-12-30; explicitly framed as decision-sensitive unresolved critical uncertainty.",
+      "decision_sensitivity_impact": "If final PFE tracing excludes sub-tier components, net NPV drops 38% and shifts optimal track from Sec 48E stacking to pure NSF SBIR + NY QETC.",
+      "suppressed": false
+    }
+  ]
+}
