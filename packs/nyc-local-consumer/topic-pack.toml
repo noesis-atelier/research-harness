@@ -1,0 +1,194 @@
+# NYC Local, Produce & Consumer Tech Pack (research-harness.topic-pack.v1).
+# Zero scraping of consumer review sites; official T0/T1 registries + pareto_mcda_v1.
+schema_version = "research-harness.topic-pack.v1"
+
+[pack]
+id = "nyc-local-consumer"
+name = "NYC Local, Produce & Consumer Tech"
+version = "1.0.0"
+visibility = "tier1-public"
+private_vault = false
+ecosystem_boundary = "ecosystem2-non-trading"
+max_broker_ports = 0
+requires_pit = false
+owners = ["research-harness-maintainers"]
+tags = ["nyc", "produce", "consumer-tech", "socrata", "mta", "usda", "recalls", "pareto"]
+
+[compliance]
+allow_html_scraping = false
+allow_captcha_bypass = false
+honor_robots_txt = true
+archive_warc = true
+prompt_injection_untrusted_text = true
+allowed_spdx_licenses = ["MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "0BSD", "MPL-2.0", "PostgreSQL", "NCSA"]
+banned_packages = ["langchain", "langgraph", "litellm", "yfinance", "ccxt", "ib-async", "crawlee", "impit", "browserforge", "crawl4ai", "patchright", "scrapling", "cloudscraper", "curl-cffi"]
+banned_extras = ["pydantic-ai-harness[prefect]", "docling-mcp[smolagents]", "pyeuropepmc[agentic]", "pyeuropepmc[ui]", "pyeuropepmc[all]"]
+disclaimers = ["iFixit v2.0 is CC BY-NC-SA on-demand lookup only (<=30m cache, zero bulk storage); review sites queried via compliant search/RSS only."]
+
+[source_tiers]
+T0_primary_official = 1.00
+T1_peer_reviewed_lab = 0.85
+T2_specialist_editorial = 0.55
+T3_community_signal = 0.20
+min_independent_t0_sources = 2
+allow_t3_as_sole_support = false
+
+[freshness]
+default_ttl_hours = 168
+breaking_ttl_hours = 1
+regulatory_ttl_hours = 24
+structural_ttl_hours = 720
+
+[[connectors]]
+id = "nyc_open_data_socrata"
+tier = "T0"
+execution_layer = "connectors_adapter"
+protocol = "socrata_soda"
+base_url = "https://data.cityofnewyork.us"
+endpoints = ["/resource/43nn-pn8j.json", "/resource/8vwk-6iz2.json", "/resource/erm2-nwe9.json", "/resource/u35m-9t32.json", "/resource/fudw-fgrp.json", "/resource/rbx6-tga4.json"]
+auth_mode = "api_key_header"
+env_var = "NYC_OPEN_DATA_APP_TOKEN"
+freshness_ttl_hours = 24
+rate_limit = { requests_per_sec = 1.0, max_concurrent = 2 }
+[[connectors]]
+id = "mta_gtfs_rt"
+tier = "T0"
+execution_layer = "connectors_adapter"
+protocol = "gtfs_rt"
+base_url = "https://api-endpoint.mta.info"
+endpoints = ["/Dataservice/mtagtfsfeeds/nyct%2Fgtfs", "/Dataservice/mtagtfsfeeds/nyct%2Fgtfs-ace", "/Dataservice/mtagtfsfeeds/nyct%2Fgtfs-bdfm"]
+auth_mode = "none"
+freshness_ttl_hours = 1
+rate_limit = { requests_per_sec = 0.5, max_concurrent = 2 }
+[[connectors]]
+id = "usda_ams_mars_ny"
+tier = "T0"
+execution_layer = "connectors_adapter"
+protocol = "rest_json"
+base_url = "https://marsapi.ams.usda.gov/services/v1.2"
+endpoints = ["/reports/2314", "/reports/2315"]
+auth_mode = "basic_key"
+env_var = "USDA_MARS_API_KEY"
+freshness_ttl_hours = 24
+rate_limit = { requests_per_sec = 1.0, max_concurrent = 2 }
+[[connectors]]
+id = "usda_local_food_and_fdc"
+tier = "T0"
+execution_layer = "connectors_adapter"
+protocol = "rest_json"
+base_url = "https://api.nal.usda.gov/fdc/v1"
+endpoints = ["/foods/search", "/foods"]
+secondary_urls = ["https://www.usdalocalfoodportal.com/api/farmersmarket/", "https://www.usdalocalfoodportal.com/api/csa/"]
+auth_mode = "api_key_query"
+env_var = "DATA_GOV_API_KEY"
+freshness_ttl_hours = 336
+rate_limit = { requests_per_hour = 1000, max_concurrent = 2 }
+[[connectors]]
+id = "cpsc_and_nhtsa_recalls"
+tier = "T0"
+execution_layer = "connectors_adapter"
+protocol = "rest_json"
+base_url = "https://www.saferproducts.gov"
+endpoints = ["/RestWebServices/Recall?format=json"]
+secondary_urls = ["https://api.nhtsa.gov/recalls/recallsByVehicle", "https://api.nhtsa.gov/complaints/complaintsByVehicle", "https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/"]
+auth_mode = "none"
+freshness_ttl_hours = 24
+rate_limit = { requests_per_sec = 1.0, max_concurrent = 2 }
+[[connectors]]
+id = "epa_epeat_fcc_compliance"
+tier = "T0"
+execution_layer = "connectors_adapter"
+protocol = "socrata_soda"
+base_url = "https://data.energystar.gov"
+endpoints = ["/resource/t2v6-g4nf.json", "/resource/put7-uu67.json", "/resource/e4mh-a2u3.json", "/resource/wati-2tfp.json"]
+secondary_urls = ["https://www.epeat.net/product-finder", "https://opendata.fcc.gov/"]
+auth_mode = "none"
+freshness_ttl_hours = 168
+rate_limit = { requests_per_sec = 1.0, max_concurrent = 2 }
+[[connectors]]
+id = "ifixit_api_v2"
+tier = "T1"
+execution_layer = "connectors_adapter"
+protocol = "rest_json"
+base_url = "https://www.ifixit.com/api/2.0"
+endpoints = ["/guides", "/wikis/CATEGORY/"]
+auth_mode = "api_key_header"
+env_var = "IFIXIT_API_KEY"
+content_license = "CC-BY-NC-SA-4.0-On-Demand-Only"
+bulk_download_allowed = false
+freshness_ttl_hours = 1
+rate_limit = { requests_per_sec = 1.0, max_concurrent = 1 }
+
+[[mcp_servers]]
+id = "socrata_mcp"
+github_slug = "cyanheads/socrata-mcp-server"
+spdx_license = "Apache-2.0"
+command = "npx"
+args = ["-y", "socrata-mcp-server"]
+isolated_uvx = false
+read_only = true
+owns_sources = ["nyc_open_data_socrata", "epa_epeat_fcc_compliance"]
+env_vars = ["NYC_OPEN_DATA_APP_TOKEN"]
+[[mcp_servers]]
+id = "nyc_record_mcp"
+github_slug = "BetaNYC/nyc-record-mcp"
+spdx_license = "MIT"
+command = "npx"
+args = ["-y", "nyc-record-mcp"]
+isolated_uvx = false
+read_only = true
+owns_sources = ["nyc_city_record"]
+[[mcp_servers]]
+id = "ifixit_mcp"
+github_slug = "Dthen/ifixit-mcp"
+spdx_license = "0BSD"
+command = "npx"
+args = ["-y", "ifixit-mcp"]
+isolated_uvx = false
+read_only = true
+owns_sources = ["ifixit_api_v2"]
+env_vars = ["IFIXIT_API_KEY"]
+[[mcp_servers]]
+id = "brave_local_search"
+github_slug = "brave/brave-search-mcp-server"
+spdx_license = "MIT"
+command = "npx"
+args = ["-y", "@brave/brave-search-mcp-server"]
+isolated_uvx = false
+read_only = true
+owns_sources = ["compliant_consumer_lab_search"]
+env_vars = ["BRAVE_API_KEY"]
+
+[[disconfirmation_checks]]
+id = "safety_recall_fcc_gate"
+severity = "blocking"
+description = "Cross-check CPSC (ProductName + RecallTitle), NHTSA recalls, and FCC Covered List ban; unresolved hazards disqualify."
+target_connectors = ["cpsc_and_nhtsa_recalls", "epa_epeat_fcc_compliance"]
+[[disconfirmation_checks]]
+id = "nyc_dohmh_311_sanitation_gate"
+severity = "blocking"
+description = "Verify DOHMH 43nn-pn8j inspection grade (flag Grade C / critical codes 02G/04L/04M) and 311 erm2-nwe9 complaint clusters."
+target_connectors = ["nyc_open_data_socrata"]
+[[disconfirmation_checks]]
+id = "seasonality_and_discontinued_check"
+severity = "warning"
+description = "Cross-check USDA Hunts Point 2314/2315 seasonality and consumer SKU revision + test-bench version."
+target_connectors = ["usda_ams_mars_ny", "ifixit_api_v2"]
+
+[rubric]
+decision_lens = "pareto_mcda_v1"
+require_sensitivity_table = true
+require_uncertainty_matrix_on_conflict = true
+criteria = [
+  { id = "measured_performance", weight = 0.25, scale = "0..100" },
+  { id = "reliability_repairability", weight = 0.20, scale = "0..100" },
+  { id = "total_cost_of_ownership", weight = 0.20, scale = "0..100" },
+  { id = "safety_regulatory_cleanliness", weight = 0.20, scale = "0..100" },
+  { id = "locality_seasonality_access", weight = 0.15, scale = "0..100" },
+]
+
+[convergence_overrides]
+min_rank_kendall_tau = 0.95
+min_disconfirmation_query_ratio = 0.25
+max_unresolved_blocking_contradictions = 0
+max_cost_usd_per_run = 5.00

@@ -1,0 +1,37 @@
+# Tier-0 Cross-Org Security & Zero-Self-Invention Gate
+name: Tier-0 Cross-Org Security Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: tier0-security-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions: {}
+
+jobs:
+  security-gate:
+    name: Shared Tier-0 Security & Supply-Chain Gate
+    permissions:
+      contents: read
+    uses: noesis-atelier/.github/.github/workflows/_tier0-security-gate.yml@bdc10fc4a8dd3709dfd0ada380cb64e7b2ca760e # main
+    with:
+      zizmor-version: "1.33.1"
+      trivy-version: "v0.77.0"
+      enable-zsi-guard: true
+      zsi-allowed-symlinks: "GEMINI.md"
+      zsi-allowed-scripts: |
+        src/research_harness/__init__.py
+        src/research_harness/models.py
+        src/research_harness/manifest.py
+        src/research_harness/packs.py
+        src/research_harness/convergence.py
+        src/research_harness/cli.py
+        connectors/__init__.py
+        connectors/compliant_http.py
+        evals/inspect_convergence_eval.py

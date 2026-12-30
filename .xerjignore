@@ -1,0 +1,13 @@
+.venv/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+__pycache__/
+site/
+runs/
+campaigns/
+artifacts/
+*.warc.gz
+uv.lock
+mise.lock
+*.cdx.json

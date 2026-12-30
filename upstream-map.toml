@@ -1,0 +1,221 @@
+schema_version = "studio.upstream-map.v1"
+project_name = "research-harness"
+overlay_id = "research-convergence"
+spdx_firewall = "PERMISSIVE_OSI_ONLY"
+
+[policy]
+# Core linked dependency firewall: permissive OSI ONLY (AGPL-3.0 explicitly excluded from core linked deps).
+osi_allowlist = [
+  "MIT",
+  "Apache-2.0",
+  "BSD-3-Clause",
+  "BSD-2-Clause",
+  "ISC",
+  "0BSD",
+  "MPL-2.0",
+  "PostgreSQL",
+  "NCSA",
+]
+banned_licenses = [
+  "AGPL-3.0",
+  "AGPL-3.0-only",
+  "AGPL-3.0-or-later",
+  "BUSL-1.1",
+  "BSL-1.0",
+  "BSL-1.1",
+  "Elastic-2.0",
+  "SSPL-1.0",
+  "CC-BY-NC-4.0",
+  "LicenseRef-MITNC-1.0",
+  "NOASSERTION",
+  "NONE",
+]
+license_exceptions = { just = { spdx = "CC0-1.0", aligned_with = "sota-harness ADR-0001" }, xerj = { source_spdx = "Apache-2.0", note = "prebuilt binary proprietary model crates since rc.101; source-build fallback", aligned_with = "sota-harness ADR-0006" } }
+# SearXNG (AGPL-3.0) is strictly EXCLUDED from this repository (documented only as an unlinked disabled-by-default opt-in trigger).
+optional_unlinked_sidecars = { searxng = { spdx = "AGPL-3.0", enabled_by_default = false, excluded_from_core_repo = true, isolation = "unlinked_out_of_process_loopback_http_via_mit_mcp_searxng" } }
+
+# Checked by OPA/SBOM against uv.lock — intentionally EXCLUDES fastapi/flask/starlette because
+# adopted core winners (mcp==2.4.1, mlflow-skinny==3.19.0, inspect-ai>=0.3.298) transitively require them.
+banned_packages = [
+  "langchain",
+  "langchain-core",
+  "langgraph",
+  "crewai",
+  "autogen",
+  "autogen-agentchat",
+  "autogen-core",
+  "autogen-ext",
+  "pyautogen",
+  "semantic-kernel",
+  "litellm",
+  "restate",
+  "lakefs",
+  "arize-phoenix",
+  "phoenix",
+  "semgrep-rules",
+  "yfinance",
+  "backtrader",
+  "vectorbt",
+  "ta-lib",
+  "talib",
+  "streamlit",
+  "dash",
+  "gradio",
+  "ccxt",
+  "mkdocs",
+  "mkdocs-material",
+  "deepeval",
+  "wandb",
+  "prefect",
+  "poetry",
+  "pipenv",
+  "ib_async",
+  "quantstats",
+  "mlfinlab",
+  # Stealth / browser-impersonation / anti-bot bypass firewall (incl. crawlee -> impit)
+  "crawlee",
+  "impit",
+  "browserforge",
+  "apify-fingerprint-datapoints",
+  "crawl4ai",
+  "patchright",
+  "playwright-stealth",
+  "scrapling",
+  "undetected-chromedriver",
+  "cloudscraper",
+  "curl-cffi",
+  "2captcha",
+  "capsolver",
+  "pymupdf",
+  "firecrawl",
+  "searxng",
+]
+
+# Enforced strictly on direct repo Python imports via ast-grep (`no-custom-dashboard-server`), never uv.lock.
+banned_direct_imports = ["fastapi", "flask", "starlette", "uvicorn", "http.server"]
+
+# Optional extras that transitively pull banned packages — forbidden in pyproject.toml / uv commands.
+banned_extras = [
+  "pydantic-ai-harness[prefect]",
+  "docling-mcp[smolagents]",
+  "pyeuropepmc[agentic]",
+  "pyeuropepmc[ui]",
+  "pyeuropepmc[all]",
+]
+
+# Minimum security floors verified live (2026-12-30).
+# lancedb>=0.42.1 fixes GHSA-x8v2-vj73-gfwm (<=0.40.0); python-dotenv>=1.2.2 fixes PYSEC-2026-2270 / GHSA-mf9w-mj56-hr94.
+security_floors = { lancedb = ">=0.42.1", python-dotenv = ">=1.2.2" }
+
+[toolchain]
+# Cooled 2026-12-29/30 pins aligned lockstep with mise.toml & seathatflowsinourveins/sota-harness.
+python = "3.13"
+mise = "2026.12.10"
+uv = "0.14.0"
+just = "1.60.0"
+prek = "0.6.2"
+ruff = "0.17.8"
+ty = "1.5.0"
+ast_grep = "0.51.4"
+opa = "1.23.3"
+gitleaks = "8.30.1"
+zizmor = "1.33.1"
+actionlint = "1.7.12"
+osv_scanner = "2.8.1"
+trivy = "0.77.0"
+syft = "1.58.0"
+yq = "4.55.1"
+fnox = "1.54.0"
+age = "1.4.0"
+orca = "1.4.319"
+codebase_memory_mcp = "0.13.0"
+xerj = "v1.0.0-rc.107"
+
+[inherited_layer_a]
+# Consumed from seathatflowsinourveins/sota-harness (with 7d-cooled R1/R5 bounds aligned to pyproject.toml).
+sdks = [
+  "pydantic-ai-slim>=2.84.0",
+  "dbos>=3.9.0",
+  "mcp>=2.4.1",
+  "inspect-ai>=0.3.298",
+  "promptfoo",
+  "mlflow-skinny>=3.19.0",
+  "zensical>=0.1.7",
+  "opentelemetry-sdk>=1.46.2",
+]
+
+[epistemic_planes]
+# Verified permissive-OSI winners disjoint from sota-harness L0-L10 & compounding-research P1-P7 (crawlee & searxng EXCLUDED).
+# Lower bounds honor uv exclude-newer = "7 days" in pyproject.toml.
+R1_orchestration = [
+  "pydantic-ai-slim>=2.84.0",     # MIT (7d-cooled floor; latest 2.85.0)
+  "pydantic-ai-harness>=1.0.0",   # MIT (bare ONLY — NEVER [prefect]; latest 1.1.0)
+  "pydantic-graph>=2.84.0",       # MIT (7d-cooled floor; latest 2.85.0)
+  "dbos>=3.9.0",                  # MIT (existing L4 durable checkpointing)
+]
+R2_search_extraction_archival = [
+  "brave-search-mcp-server",      # MIT MCP
+  "exa-mcp-server",               # MIT MCP
+  "tavily-mcp",                   # MIT MCP
+  "parallel-web/search-mcp",      # MIT MCP
+  "protego>=0.7.0",               # BSD-3-Clause (RFC 9309 robots.txt compliance)
+  "trafilatura>=2.4.0",           # Apache-2.0 (compliant HTML extraction)
+  "warcio>=1.8.2",                # Apache-2.0 (ISO 28500 WARC archival)
+  "docling>=2.159.1",             # MIT (7d-cooled floor; latest 2.159.2; Granite Docling V2 Apache-2.0)
+  "docling-mcp>=3.5.1",           # MIT MCP (bare ONLY — NEVER [smolagents])
+]
+R3_grounding_verification_provenance = [
+  "langextract>=1.7.3",           # Apache-2.0 (character-offset grounding)
+  "lettucedetect>=0.2.3",         # MIT (+ Apache-2.0/MIT v2 span-hallucination models)
+  "sentence-transformers>=6.3.0", # Apache-2.0 (w/ Apache-2.0 ModernBERT-large-nli & HHEM-2.1-Open)
+  "prov>=3.3.1",                  # MIT (W3C PROV-DM provenance graphs)
+]
+R4_evidence_store_graph = [
+  "lancedb>=0.42.1",              # Apache-2.0 (mandatory security floor >=0.42.1; disjoint from L6 xerj)
+  "duckdb>=2.0.1",                # MIT + cwida/duckpgq-extension>=0.10.1 (MIT SQL/PGQ)
+  "polars>=2.1.0",                # MIT
+]
+R5_evals_deterministic_replay = [
+  "inspect-evals>=0.30.0",        # MIT (extends L8 inspect-ai)
+  "pydantic-evals>=2.84.0",       # MIT (7d-cooled floor; latest 2.85.0)
+  "vcrpy>=10.0.0",                # MIT (HTTP cassette replay)
+  "respx>=0.23.1",                # BSD-3-Clause (httpx replay mocks)
+]
+
+[domain_pack_clients]
+# Verified permissive-OSI clients & MCP servers installed via optional extras or isolated uvx.
+nyc_local_consumer = [
+  "socrata-mcp-server",
+  "civic-ai-tools",
+  "nyc-record-mcp",
+  "ifixit-mcp",
+  "sodapy",
+  "gtfs-realtime-bindings",
+]
+tech_incentives = [
+  "funding-finder-mcp",
+  "patent_mcp_server",
+  "github-mcp-server",
+  "arxiv-mcp-server",
+  "openalex-mcp-server",
+  "pyalex",
+  "arxiv",
+  "semantic-scholar-fastmcp-mcp-server",
+]
+fda_biomed = [
+  "biomcp",
+  "openfda-mcp-server",
+  "clinicaltrialsgov-mcp-server",
+  "pubmed-mcp-server",
+  "AACT_clinicaltrials_MCP",
+  "pyeuropepmc", # bare ONLY — NEVER [agentic], [ui], or [all]
+]
+macro_public_filings = [
+  "edgartools>=6.8.0", # edgartools[ai] MCP MUST run via isolated_uvx=true (mcp<2 vs mcp==2.4.1)
+  "secedgar-mcp-server",
+  "fredapi",
+  "fedfred",
+  "sdmx1",
+  "wbgapi",
+  "sodapy",
+]

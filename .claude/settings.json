@@ -1,0 +1,93 @@
+{
+  "model": "claude-opus-5-6",
+  "fastMode": false,
+  "effortLevel": "high",
+  "fallbackModel": [
+    "claude-sonnet-5-6"
+  ],
+  "availableModels": [
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+  ],
+  "enabledMcpjsonServers": [
+    "codebase-memory",
+    "xerj"
+  ],
+  "env": {
+    "CLAUDE_CODE_SUBAGENT_MODEL": "claude-opus-5-6",
+    "CLAUDE_CODE_WORKFLOW_SUBAGENT_MODEL": "claude-opus-5-6",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "claude-sonnet-5-6",
+    "CBM_CACHE_DIR": "${HOME}/.cache/research-harness/cbm",
+    "CBM_RUNTIME_DIR": "${HOME}/.cache/research-harness/cbm",
+    "XERJ_URL": "http://127.0.0.1:9200",
+    "XERJ_PREFIX": "research-harness",
+    "XERJ_DISABLE_FEEDBACK": "true"
+  },
+  "mcpServers": {
+    "codebase-memory": {
+      "type": "stdio",
+      "command": "codebase-memory-mcp",
+      "args": [],
+      "env": {
+        "CBM_CACHE_DIR": "${HOME}/.cache/research-harness/cbm",
+        "CBM_RUNTIME_DIR": "${HOME}/.cache/research-harness/cbm"
+      }
+    },
+    "xerj": {
+      "type": "stdio",
+      "command": "xerj",
+      "args": [
+        "mcp",
+        "--no-autostart",
+        "--disable-feedback"
+      ],
+      "env": {
+        "XERJ_URL": "http://127.0.0.1:9200",
+        "XERJ_PREFIX": "research-harness",
+        "XERJ_DISABLE_FEEDBACK": "true"
+      }
+    }
+  },
+  "permissions": {
+    "allow": [
+      "Bash(just check)",
+      "Bash(just lint)",
+      "Bash(just policy)",
+      "Bash(just security)",
+      "Bash(just manifest)",
+      "Bash(just docs)",
+      "Bash(just test)",
+      "Bash(git status)",
+      "Bash(git diff)",
+      "Bash(git log)",
+      "Bash(opa test --fail-on-empty policy -v)",
+      "Bash(ast-grep scan --config sgconfig.yml)",
+      "Bash(ast-grep test --config sgconfig.yml --skip-snapshot-tests)"
+    ],
+    "deny": [
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(.env*)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(**/.env*)",
+      "Read(.research-vault.local.toml)",
+      "Read(**/age.txt)",
+      "Read(**/live-age.txt)",
+      "Read(~/.ssh/id_*)",
+      "Edit(.env)",
+      "Edit(.env.*)",
+      "Edit(.env*)",
+      "Edit(**/.env)",
+      "Edit(**/.env.*)",
+      "Edit(**/.env*)",
+      "Edit(.research-vault.local.toml)",
+      "Edit(**/age.txt)",
+      "Edit(**/live-age.txt)",
+      "Edit(~/.ssh/id_*)",
+      "Bash(*git*push*--force*)",
+      "Bash(*git*push* -f*)",
+      "Bash(*--no-verify*)"
+    ]
+  }
+}

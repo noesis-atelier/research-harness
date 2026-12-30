@@ -1,0 +1,24 @@
+# Pure-upstream locked CLI toolchain (7-day release cooldown, dual-OS lockfile).
+[settings]
+locked = true
+lockfile_platforms = ["linux-x64", "macos-arm64"]
+minimum_release_age = "7d"
+
+[tools]
+python = "3.13"
+uv = "0.14.0"
+just = "1.60.0"
+prek = "0.6.2"
+ruff = "0.17.8"
+ty = "1.5.0"
+ast-grep = "0.51.4"
+opa = "1.23.3"
+gitleaks = "8.30.1"
+zizmor = "1.33.1"
+actionlint = "1.7.12"
+osv-scanner = "2.8.1"
+trivy = "0.77.0"
+syft = "1.58.0"
+yq = "4.55.1"
+fnox = "1.54.0"
+age = "1.4.0"

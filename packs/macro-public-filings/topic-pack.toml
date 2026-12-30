@@ -1,0 +1,189 @@
+# Macroeconomic & Public Agency Filings Pack (research-harness.topic-pack.v1).
+# Strictly read-only public economic/SEC/agency filings (ADR-0002 non-trading, requires_pit=true).
+# Wave-2 spoke split-ready (target: noesis-atelier/research-pack-macro-filings under C3/C4).
+schema_version = "research-harness.topic-pack.v1"
+
+[pack]
+id = "macro-public-filings"
+name = "Macroeconomic & Public Agency Filings (Read-Only PIT)"
+version = "1.0.0"
+visibility = "tier1-public"
+private_vault = false
+ecosystem_boundary = "ecosystem2-non-trading"
+max_broker_ports = 0
+requires_pit = true
+owners = ["research-harness-maintainers"]
+tags = ["macro", "public-filings", "sec-edgar", "alfred", "pit", "read-only", "wave2-spoke-ready"]
+
+[compliance]
+allow_html_scraping = false
+allow_captcha_bypass = false
+honor_robots_txt = true
+archive_warc = true
+prompt_injection_untrusted_text = true
+allowed_spdx_licenses = ["MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "0BSD", "MPL-2.0", "PostgreSQL", "NCSA"]
+banned_packages = ["langchain", "langgraph", "litellm", "yfinance", "backtrader", "vectorbt", "ta-lib", "ccxt", "ib-async", "quantstats", "mlfinlab", "crawlee", "impit", "crawl4ai", "scrapling"]
+banned_extras = ["pydantic-ai-harness[prefect]", "docling-mcp[smolagents]", "pyeuropepmc[agentic]", "pyeuropepmc[ui]", "pyeuropepmc[all]"]
+disclaimers = ["Strictly read-only public economic statistics and regulatory filings research; zero broker, execution, or investment advice."]
+
+[source_tiers]
+T0_primary_official = 1.00
+T1_peer_reviewed_lab = 0.85
+T2_specialist_editorial = 0.55
+T3_community_signal = 0.20
+min_independent_t0_sources = 2
+allow_t3_as_sole_support = false
+
+[freshness]
+default_ttl_hours = 24
+breaking_ttl_hours = 1
+regulatory_ttl_hours = 24
+structural_ttl_hours = 720
+
+[[connectors]]
+id = "sec_edgar"
+tier = "T0"
+execution_layer = "connectors_adapter"
+protocol = "rest_json"
+base_url = "https://data.sec.gov"
+endpoints = ["/submissions/CIK{cik10}.json", "/api/xbrl/companyfacts/CIK{cik10}.json", "/api/xbrl/frames/"]
+auth_mode = "user_agent_identity"
+env_var = "EDGAR_IDENTITY"
+freshness_ttl_hours = 1
+pit_timestamp_field = "acceptanceDateTime"
+rate_limit = { requests_per_sec = 10.0, max_concurrent = 2 }
+[[connectors]]
+id = "fred_alfred"
+tier = "T0"
+execution_layer = "connectors_adapter"
+protocol = "rest_json"
+base_url = "https://api.stlouisfed.org/fred"
+endpoints = ["/series/observations", "/release/dates", "/series/vintagedates"]
+auth_mode = "api_key_query"
+env_var = "FRED_API_KEY"
+freshness_ttl_hours = 6
+pit_timestamp_field = "realtime_end"
+rate_limit = { requests_per_min = 120, max_concurrent = 2 }
+[[connectors]]
+id = "bls_and_bea"
+tier = "T0"
+execution_layer = "connectors_adapter"
+protocol = "rest_json"
+base_url = "https://api.bls.gov/publicAPI/v2"
+endpoints = ["/timeseries/data/"]
+secondary_urls = ["https://apps.bea.gov/api/data"]
+auth_mode = "api_key_header"
+env_var = "BLS_API_KEY"
+freshness_ttl_hours = 24
+pit_timestamp_field = "release_timestamp_utc"
+rate_limit = { requests_per_day = 500, max_concurrent = 1 }
+[[connectors]]
+id = "treasury_and_nyfed"
+tier = "T0"
+execution_layer = "connectors_adapter"
+protocol = "rest_json"
+base_url = "https://api.fiscaldata.treasury.gov/services/api/fiscal_service"
+endpoints = ["/v2/accounting/od/debt_to_penny", "/v2/accounting/od/avg_interest_rates", "/v1/accounting/dts/dts_table_1"]
+secondary_urls = ["https://markets.newyorkfed.org/api/rates/all/search.json", "https://markets.newyorkfed.org/api/rp/results/search.json"]
+auth_mode = "none"
+freshness_ttl_hours = 24
+pit_timestamp_field = "record_date"
+rate_limit = { requests_per_sec = 5.0, max_concurrent = 2 }
+[[connectors]]
+id = "cftc_cot_socrata"
+tier = "T0"
+execution_layer = "connectors_adapter"
+protocol = "socrata_soda"
+base_url = "https://publicreporting.cftc.gov"
+endpoints = ["/resource/6dca-aqww.json", "/resource/jun7-fc8e.json", "/resource/72hh-3qpy.json", "/resource/kh3c-gbw2.json", "/resource/gpe5-46if.json", "/resource/yw9f-hn96.json", "/resource/4zgm-a668.json"]
+auth_mode = "api_key_header"
+env_var = "CFTC_SOCRATA_APP_TOKEN"
+freshness_ttl_hours = 168
+pit_timestamp_field = "friday_1530_et_release_utc"
+pit_release_lag_hours = 72
+[[connectors]]
+id = "bis_imf_worldbank_sdmx"
+tier = "T0"
+execution_layer = "connectors_adapter"
+protocol = "sdmx_v2"
+base_url = "https://stats.bis.org/api/v2/data/dataflow/BIS"
+endpoints = ["/WS_CBPOL/1.0/", "/WS_EER/1.0/"]
+secondary_urls = ["https://api.imf.org/external/sdmx/3.0/", "https://api.worldbank.org/v2/country/all/indicator/"]
+auth_mode = "none"
+freshness_ttl_hours = 168
+pit_timestamp_field = "vintage_release_utc"
+[[connectors]]
+id = "finra_public_reports"
+tier = "T0"
+execution_layer = "connectors_adapter"
+protocol = "rest_json"
+base_url = "https://api.finra.org/data/group"
+endpoints = ["/otcMarket/name/weeklySummary", "/otcMarket/name/regShoDaily"]
+auth_mode = "oauth2_client_credentials"
+env_var = "FINRA_CLIENT_ID"
+freshness_ttl_hours = 24
+pit_timestamp_field = "published_date_utc"
+pit_release_lag_hours = 24
+
+[[mcp_servers]]
+id = "edgartools_mcp"
+github_slug = "dgunning/edgartools"
+spdx_license = "MIT"
+command = "uvx"
+args = ["--from", "edgartools[ai]", "edgartools-mcp"]
+isolated_uvx = true
+read_only = true
+owns_sources = ["sec_edgar"]
+env_vars = ["EDGAR_IDENTITY"]
+[[mcp_servers]]
+id = "socrata_cftc_mcp"
+github_slug = "cyanheads/socrata-mcp-server"
+spdx_license = "Apache-2.0"
+command = "npx"
+args = ["-y", "socrata-mcp-server"]
+isolated_uvx = false
+read_only = true
+owns_sources = ["cftc_cot_socrata"]
+env_vars = ["CFTC_SOCRATA_APP_TOKEN"]
+[[mcp_servers]]
+id = "us_gov_open_data_mcp"
+github_slug = "lzinga/us-gov-open-data-mcp"
+spdx_license = "MIT"
+command = "uvx"
+args = ["--from", "us-gov-open-data-mcp", "us-gov-open-data-mcp"]
+isolated_uvx = false
+read_only = true
+owns_sources = ["treasury_and_nyfed"]
+
+[[disconfirmation_checks]]
+id = "pit_causal_wall_audit"
+severity = "blocking"
+description = "Verify every observation satisfies available_at_ns <= as_of_ns (SEC acceptanceDateTime, ALFRED realtime_end, CFTC Friday 15:30 ET, FINRA T+1)."
+target_connectors = ["sec_edgar", "fred_alfred", "cftc_cot_socrata", "finra_public_reports"]
+[[disconfirmation_checks]]
+id = "edgar_restatement_and_accruals_check"
+severity = "blocking"
+description = "Audit SEC Form 8-K Items 4.02 (restatements) & 4.01 (auditor changes), S-3 dilution overhangs, and XBRL OperatingCashFlow vs NetIncome."
+target_connectors = ["sec_edgar"]
+[[disconfirmation_checks]]
+id = "macro_vintage_revision_sensitivity"
+severity = "warning"
+description = "Compare ALFRED/BEA/IMF first-release macro vintages against revised series to flag revision-dependent conclusions."
+target_connectors = ["fred_alfred", "bls_and_bea", "bis_imf_worldbank_sdmx"]
+
+[rubric]
+decision_lens = "pit_falsification_v1"
+require_sensitivity_table = true
+require_uncertainty_matrix_on_conflict = true
+criteria = [
+  { id = "pit_causal_integrity", weight = 0.35, scale = "0..100" },
+  { id = "filing_accounting_forensics", weight = 0.25, scale = "0..100" },
+  { id = "macro_vintage_robustness", weight = 0.20, scale = "0..100" },
+  { id = "competing_thesis_steelman", weight = 0.20, scale = "0..100" },
+]
+
+[convergence_overrides]
+require_strict_pit = true
+min_disconfirmation_query_ratio = 0.25
+max_unresolved_blocking_contradictions = 0
+max_cost_usd_per_run = 6.00

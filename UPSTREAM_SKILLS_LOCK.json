@@ -1,0 +1,37 @@
+{
+  "agents": [
+    {
+      "canonical_path": ".claude/agents/adversarial-skeptic.md",
+      "codex_mirror_path": ".codex/agents/adversarial-skeptic.toml",
+      "codex_mirror_sha256": "4b7d0ff4f65ac889315660475fe61b619c7fcb1fac0cf50adc43b92acaa94246",
+      "name": "adversarial-skeptic",
+      "origin": "REPO_LOCAL_CANONICAL",
+      "role": "blind_red_team_skeptic",
+      "sha256": "d2690d06921435a7e90a7f396d5ba43e3dc98c8f33f297915410f0cd877fa2dc"
+    },
+    {
+      "canonical_path": ".claude/agents/convergence-arbiter.md",
+      "codex_mirror_path": ".codex/agents/convergence-arbiter.toml",
+      "codex_mirror_sha256": "bfe98607c0fec6cba17f840c3de29639e03e3ac1b8c4197c1d9b38fd719f5583",
+      "name": "convergence-arbiter",
+      "origin": "REPO_LOCAL_CANONICAL",
+      "role": "fail_closed_verdict_arbiter",
+      "sha256": "8fa6244b661b19797b303fb2e6f71526b9ffa1e68c80858bda5f076f52d66cc1"
+    },
+    {
+      "canonical_path": ".claude/agents/facet-researcher.md",
+      "codex_mirror_path": ".codex/agents/facet-researcher.toml",
+      "codex_mirror_sha256": "aed68d14f21802debe24a4719424c0d2cba88ff3021b84ba02baf9652927a458",
+      "name": "facet-researcher",
+      "origin": "REPO_LOCAL_CANONICAL",
+      "role": "mece_facet_researcher",
+      "sha256": "499d67d7aeea5b1ef6a024105b370386b15c89a3dda7313cef84f156a3fcbb32"
+    }
+  ],
+  "agents_count": 3,
+  "generated_at_utc": "2026-12-30T07:20:00Z",
+  "policy": "UPSTREAM_FIRST_ZERO_OVERLAP_VERIFIED_SKILLS",
+  "schema": "sota.upstream-skills-lock.v2",
+  "skills": [],
+  "skills_count": 0
+}

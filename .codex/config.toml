@@ -1,0 +1,27 @@
+# Project-level OpenAI Codex CLI configuration (noesis-atelier/research-harness)
+model = "gpt-6.3-astra"
+model_reasoning_effort = "high"
+service_tier = "default"
+sandbox_mode = "workspace-write"
+
+[features]
+fast_mode = false
+multi_agent_v2 = true
+memories = true
+
+[mcp_servers.codebase-memory]
+command = "codebase-memory-mcp"
+args = []
+
+[mcp_servers.codebase-memory.env]
+CBM_CACHE_DIR = "${HOME}/.cache/research-harness/cbm"
+CBM_RUNTIME_DIR = "${HOME}/.cache/research-harness/cbm"
+
+[mcp_servers.xerj]
+command = "xerj"
+args = ["mcp", "--no-autostart", "--disable-feedback"]
+
+[mcp_servers.xerj.env]
+XERJ_URL = "http://127.0.0.1:9200"
+XERJ_PREFIX = "research-harness"
+XERJ_DISABLE_FEEDBACK = "true"

@@ -1,0 +1,78 @@
+[project]
+site_name = "research-harness"
+site_description = "Universal SOTA Research Convergence Harness (noesis-atelier/research-harness — Ecosystem 2 non-trading, permissive OSI, fail-closed OPA gates)"
+site_url = "https://noesis-atelier.github.io/research-harness/"
+docs_dir = "docs"
+site_dir = "site"
+use_directory_urls = false
+
+nav = [
+  { "Overview" = "index.md" },
+  { "Architecture" = "ARCHITECTURE.md" },
+  { "Convergence Protocol" = "CONVERGENCE_PROTOCOL.md" },
+  { "Domain Packs" = "DOMAIN_PACKS.md" },
+  {
+    "Bounded MADR 4.0 ADRs (1..8)" = [
+      { "ADR Catalog" = "adr/CATALOG.md" },
+      { "ADR-0001: Epistemic Hub & Spoke Topology" = "adr/ADR-0001-epistemic-convergence-hub-and-spoke-topology.md" },
+      { "ADR-0002: Deterministic Manifest & SPDX Firewall" = "adr/ADR-0002-deterministic-manifest-and-spdx-osi-firewall.md" },
+      { "ADR-0003: Convergence FSM & OPA Verdict Gates" = "adr/ADR-0003-convergence-state-machine-and-opa-verdict-gates.md" },
+      { "ADR-0004: Compliant Connectors & ADR-0002 Isolation" = "adr/ADR-0004-compliant-primary-source-connectors-and-adr0002-isolation.md" },
+    ]
+  },
+]
+
+[project.theme]
+language = "en"
+# System fonts only: never fetch Google Fonts CDN assets during offline strict builds.
+font = false
+features = [
+  "content.code.copy",
+  "content.code.select",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.instant",
+  "navigation.path",
+  "navigation.sections",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to system preference"
+
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+toc.permalink = true
+pymdownx.betterem = {}
+pymdownx.details = {}
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.line_spans = "__span"
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+pymdownx.tabbed.alternate_style = true
+pymdownx.tabbed.combine_header_slug = true
+pymdownx.tasklist.custom_checkbox = true

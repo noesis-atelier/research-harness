@@ -1,0 +1,140 @@
+# Universal zero-code topic-pack template (research-harness.topic-pack.v1).
+# Copy to packs/<pack-slug>/topic-pack.toml and replace placeholders; keep <= 200 LOC.
+schema_version = "research-harness.topic-pack.v1"
+
+[pack]
+id = "custom"
+name = "Custom Research Topic Template"
+version = "1.0.0"
+visibility = "tier1-public"
+private_vault = false
+ecosystem_boundary = "ecosystem2-non-trading"
+max_broker_ports = 0
+requires_pit = false
+owners = ["research-harness-maintainers"]
+tags = ["template", "custom", "zero-code-plugin"]
+
+[compliance]
+allow_html_scraping = false
+allow_captcha_bypass = false
+honor_robots_txt = true
+archive_warc = true
+prompt_injection_untrusted_text = true
+allowed_spdx_licenses = [
+  "MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "0BSD", "MPL-2.0", "PostgreSQL", "NCSA",
+]
+banned_packages = [
+  "langchain", "langchain-core", "langgraph", "crewai", "pyautogen", "semantic-kernel",
+  "litellm", "yfinance", "backtrader", "vectorbt", "ta-lib", "ccxt", "ib-async",
+  "crawlee", "impit", "browserforge", "crawl4ai", "patchright", "scrapling", "pymupdf", "searxng",
+]
+banned_extras = [
+  "pydantic-ai-harness[prefect]", "docling-mcp[smolagents]",
+  "pyeuropepmc[agentic]", "pyeuropepmc[ui]", "pyeuropepmc[all]",
+]
+disclaimers = [
+  "Informational research synthesis only; verify primary sources before acting.",
+]
+
+[source_tiers]
+T0_primary_official = 1.00
+T1_peer_reviewed_lab = 0.85
+T2_specialist_editorial = 0.55
+T3_community_signal = 0.20
+min_independent_t0_sources = 1
+allow_t3_as_sole_support = false
+
+[freshness]
+default_ttl_hours = 720
+breaking_ttl_hours = 24
+regulatory_ttl_hours = 168
+structural_ttl_hours = 2160
+
+[[connectors]]
+id = "primary_official_api"
+name = "Official Primary Open Data / REST API (Replace URL)"
+tier = "T0"
+execution_layer = "connectors_adapter"
+protocol = "rest_json"
+base_url = "https://api.govinfo.gov"
+endpoints = ["/collections", "/packages"]
+auth_mode = "api_key_header"
+auth_param = "X-Api-Key"
+auth_optional = true
+env_var = "DATA_GOV_API_KEY"
+content_license = "US-Public-Domain"
+bulk_download_allowed = true
+enforce_protego_robots = true
+archive_warc = true
+freshness_ttl_hours = 168
+rate_limit = { requests_per_sec = 2.0, max_concurrent = 2, retry_after_floor_s = 2 }
+pagination = { style = "offset_limit", max_page_size = 100 }
+
+[[connectors]]
+id = "official_rss_feed"
+name = "Official Agency / Project RSS & Atom Notices"
+tier = "T1"
+execution_layer = "connectors_adapter"
+protocol = "rss_atom"
+base_url = "https://www.federalregister.gov"
+endpoints = ["/api/v1/documents.json"]
+auth_mode = "none"
+auth_optional = true
+content_license = "US-Public-Domain"
+enforce_protego_robots = true
+archive_warc = true
+freshness_ttl_hours = 24
+rate_limit = { requests_per_sec = 1.0, max_concurrent = 1, retry_after_floor_s = 2 }
+pagination = { style = "offset_limit", max_page_size = 100 }
+
+[[mcp_servers]]
+id = "brave_search_mcp"
+github_slug = "brave/brave-search-mcp-server"
+spdx_license = "MIT"
+runtime = "node_npx"
+transport = "stdio"
+command = "npx"
+args = ["-y", "@brave/brave-search-mcp-server"]
+isolated_uvx = false
+read_only = true
+owns_sources = ["custom_web_discovery"]
+env_vars = ["BRAVE_API_KEY"]
+
+[[disconfirmation_checks]]
+id = "primary_source_triangulation"
+severity = "blocking"
+description = "Verify every critical claim traces to >= 2 independent origin_root_id sources (or >= 1 Tier-0 statutory primary) with zero circular syndication."
+target_connectors = ["primary_official_api"]
+
+[[disconfirmation_checks]]
+id = "stale_or_retracted_notice_check"
+severity = "warning"
+description = "Query official feeds for superseding notices, corrections, recalls, or deprecations within freshness_ttl_hours."
+target_connectors = ["official_rss_feed"]
+
+[rubric]
+decision_lens = "custom_rubric_v1"
+require_sensitivity_table = false
+require_uncertainty_matrix_on_conflict = true
+
+[[rubric.criteria]]
+id = "primary_grounding"
+weight = 0.40
+scale = "0..100"
+
+[[rubric.criteria]]
+id = "source_independence"
+weight = 0.30
+scale = "0..100"
+
+[[rubric.criteria]]
+id = "contradiction_accounting"
+weight = 0.30
+scale = "0..100"
+
+[convergence_overrides]
+min_required_facet_coverage = 1.00
+min_optional_facet_coverage = 0.85
+min_disconfirmation_query_ratio = 0.25
+max_unresolved_blocking_contradictions = 0
+max_cost_usd_per_run = 5.00

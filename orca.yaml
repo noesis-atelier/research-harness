@@ -1,0 +1,4 @@
+setupAgentStartupPolicy: wait-for-setup
+scripts:
+  setup: uv sync --locked --all-groups --no-progress && uv run --no-sync python -m research_harness.cli verify-manifest
+  archive: if [ -f .git ]; then rm -rf .venv .ruff_cache .pytest_cache .hypothesis site; fi

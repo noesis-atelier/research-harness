@@ -1,0 +1,189 @@
+# Exhaustive General-Topic Research Pack (research-harness.topic-pack.v1).
+# Pure permissive-OSI search MCPs + protego/trafilatura/warcio/docling (zero scraping/AGPL).
+schema_version = "research-harness.topic-pack.v1"
+
+[pack]
+id = "general-universal"
+name = "General Universal Exhaustive Research"
+version = "1.0.0"
+visibility = "tier1-public"
+private_vault = false
+ecosystem_boundary = "ecosystem2-non-trading"
+max_broker_ports = 0
+requires_pit = false
+owners = ["research-harness-maintainers"]
+tags = ["universal", "general-research", "compliant-search", "warc", "docling"]
+
+[compliance]
+allow_html_scraping = false
+allow_captcha_bypass = false
+honor_robots_txt = true
+archive_warc = true
+prompt_injection_untrusted_text = true
+allowed_spdx_licenses = ["MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "0BSD", "MPL-2.0", "PostgreSQL", "NCSA"]
+banned_packages = [
+  "langchain", "langchain-core", "langgraph", "crewai", "pyautogen", "semantic-kernel", "litellm",
+  "yfinance", "backtrader", "vectorbt", "ta-lib", "ccxt", "ib-async",
+  "crawlee", "impit", "browserforge", "apify-fingerprint-datapoints",
+  "crawl4ai", "patchright", "playwright-stealth", "scrapling", "cloudscraper", "curl-cffi", "pymupdf", "firecrawl", "searxng",
+]
+banned_extras = ["pydantic-ai-harness[prefect]", "docling-mcp[smolagents]", "pyeuropepmc[agentic]", "pyeuropepmc[ui]", "pyeuropepmc[all]"]
+disclaimers = ["Synthesized from verified public sources with immutable WARC/SHA-256 provenance; verify critical decisions against primary authorities."]
+
+[source_tiers]
+T0_primary_official = 1.00
+T1_peer_reviewed_lab = 0.85
+T2_specialist_editorial = 0.55
+T3_community_signal = 0.20
+min_independent_t0_sources = 1
+allow_t3_as_sole_support = false
+
+[freshness]
+default_ttl_hours = 720
+breaking_ttl_hours = 24
+regulatory_ttl_hours = 168
+structural_ttl_hours = 2160
+
+[[connectors]]
+id = "protego_trafilatura_warc"
+name = "Compliant Robots-Checked Extractor (protego + trafilatura) & ISO 28500 WARC Archiver (warcio)"
+tier = "T1"
+execution_layer = "connectors_adapter"
+protocol = "rest_json"
+base_url = "https://www.iana.org"
+endpoints = ["/"]
+auth_mode = "none"
+content_license = "Source-Attributed"
+enforce_protego_robots = true
+archive_warc = true
+freshness_ttl_hours = 720
+rate_limit = { requests_per_sec = 1.0, max_concurrent = 2, retry_after_floor_s = 2 }
+pagination = { style = "none", max_page_size = 1 }
+
+[[connectors]]
+id = "official_rss_atom_feeds"
+name = "Official Primary Organization RSS & Atom Syndication Feeds"
+tier = "T0"
+execution_layer = "connectors_adapter"
+protocol = "rss_atom"
+base_url = "https://www.federalregister.gov"
+endpoints = ["/api/v1/documents.json"]
+auth_mode = "none"
+content_license = "Source-Attributed"
+enforce_protego_robots = true
+archive_warc = true
+freshness_ttl_hours = 24
+rate_limit = { requests_per_sec = 1.0, max_concurrent = 2, retry_after_floor_s = 2 }
+pagination = { style = "offset_limit", max_page_size = 100 }
+
+[[connectors]]
+id = "docling_document_parser"
+name = "Docling Deep-Layout PDF & Office Provenance Extractor (Apache-2.0 Granite V2)"
+tier = "T1"
+execution_layer = "connectors_adapter"
+protocol = "bulk_csv_zip"
+base_url = "https://arxiv.org"
+endpoints = ["/pdf/"]
+auth_mode = "none"
+content_license = "Source-Attributed"
+enforce_protego_robots = true
+archive_warc = true
+freshness_ttl_hours = 720
+rate_limit = { requests_per_sec = 0.33, max_concurrent = 1, retry_after_floor_s = 3 }
+pagination = { style = "none", max_page_size = 1 }
+
+[[mcp_servers]]
+id = "brave_search"
+github_slug = "brave/brave-search-mcp-server"
+spdx_license = "MIT"
+transport = "stdio"
+command = "npx"
+args = ["-y", "@brave/brave-search-mcp-server"]
+isolated_uvx = false
+read_only = true
+owns_sources = ["brave_web_news_local"]
+env_vars = ["BRAVE_API_KEY"]
+
+[[mcp_servers]]
+id = "exa_search"
+github_slug = "exa-labs/exa-mcp-server"
+spdx_license = "MIT"
+transport = "stdio"
+command = "npx"
+args = ["-y", "exa-mcp-server"]
+isolated_uvx = false
+read_only = true
+owns_sources = ["exa_neural_semantic_docs"]
+env_vars = ["EXA_API_KEY"]
+
+[[mcp_servers]]
+id = "tavily_search"
+github_slug = "tavily-ai/tavily-mcp"
+spdx_license = "MIT"
+transport = "stdio"
+command = "npx"
+args = ["-y", "tavily-mcp"]
+isolated_uvx = false
+read_only = true
+owns_sources = ["tavily_research_extract"]
+env_vars = ["TAVILY_API_KEY"]
+
+[[mcp_servers]]
+id = "parallel_search"
+github_slug = "parallel-web/search-mcp"
+spdx_license = "MIT"
+transport = "streamable_http"
+command = "https://search-mcp.parallel.ai/mcp"
+args = []
+isolated_uvx = false
+read_only = true
+owns_sources = ["parallel_zero_key_starter"]
+env_vars = []
+
+[[mcp_servers]]
+id = "docling_mcp"
+github_slug = "docling-project/docling-mcp"
+spdx_license = "MIT"
+transport = "stdio"
+command = "uvx"
+args = ["--from", "docling-mcp", "docling-mcp-server"]
+isolated_uvx = false
+read_only = true
+owns_sources = ["docling_pdf_office_layout"]
+env_vars = []
+
+[[disconfirmation_checks]]
+id = "origin_root_syndication_collapse"
+severity = "blocking"
+description = "Collapse syndicated rewrites to canonical origin_root_id and verify zero provenance cycles across supporting evidence."
+target_connectors = ["protego_trafilatura_warc", "official_rss_atom_feeds"]
+
+[[disconfirmation_checks]]
+id = "tier3_sole_support_block"
+severity = "blocking"
+description = "Block any critical or high claim supported solely by Tier-3 forums/UGC without Tier-0/T1/T2 corroboration."
+target_connectors = ["protego_trafilatura_warc"]
+
+[[disconfirmation_checks]]
+id = "adversarial_counter_evidence"
+severity = "warning"
+description = "Execute >= 25% disconfirmation queries across all required facets searching for retractions, failures, and opposing consensus."
+target_connectors = ["official_rss_atom_feeds", "docling_document_parser"]
+
+[rubric]
+decision_lens = "custom_rubric_v1"
+require_sensitivity_table = false
+require_uncertainty_matrix_on_conflict = true
+criteria = [
+  { id = "factual_grounding_precision", weight = 0.35, scale = "0..100" },
+  { id = "provenance_independence", weight = 0.25, scale = "0..100" },
+  { id = "mece_facet_completeness", weight = 0.20, scale = "0..100" },
+  { id = "contradiction_steelmanning", weight = 0.20, scale = "0..100" },
+]
+
+[convergence_overrides]
+min_required_facet_coverage = 1.00
+min_optional_facet_coverage = 0.85
+min_disconfirmation_query_ratio = 0.25
+max_unresolved_blocking_contradictions = 0
+max_cost_usd_per_run = 5.00

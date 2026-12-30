@@ -1,0 +1,175 @@
+id: ban-legacy-and-banned-imports
+language: python
+severity: error
+message: "Banned legacy, trading-execution, or self-invented dependency import rejected by pure-upstream policy."
+utils:
+  banned-module:
+    kind: dotted_name
+    any:
+      - has:
+          kind: identifier
+          regex: '^(?:litellm|langchain|langchain_core|langgraph|crewai|autogen|autogen_agentchat|autogen_core|autogen_ext|pyautogen|semantic_kernel|restate|lakefs|phoenix|arize_phoenix|yfinance|backtrader|vectorbt|talib|ta_lib|ccxt|ib_async|quantstats|mlfinlab|streamlit|dash|gradio|mkdocs|deepeval|wandb|prefect|pymupdf|fitz|firecrawl|searxng)$'
+      - regex: '[^\x00-\x7F]'
+rule:
+  any:
+    - kind: import_statement
+    - kind: import_from_statement
+  has:
+    matches: banned-module
+    stopBy: end
+ignores:
+  - tests/ast-grep/**
+---
+id: no-custom-dashboard-server
+language: python
+severity: error
+message: "Direct custom web/dashboard server import prohibited; use official upstream portals (transitive uv.lock deps unaffected)."
+utils:
+  server-module:
+    kind: dotted_name
+    has:
+      kind: identifier
+      regex: '^(?:fastapi|flask|starlette|uvicorn|streamlit|dash|gradio|nicegui|panel|bokeh|quart|sanic|tornado)$'
+rule:
+  any:
+    - all:
+        - any:
+            - kind: import_statement
+            - kind: import_from_statement
+        - has:
+            matches: server-module
+            stopBy: end
+    - kind: import_statement
+      regex: '\bhttp\.server\b'
+    - kind: import_from_statement
+      regex: '^from\s+http\.server\b|^from\s+http\s+import\s+.*\bserver\b'
+    - kind: identifier
+      regex: '^(?:HTTPServer|ThreadingHTTPServer|BaseHTTPRequestHandler|SimpleHTTPRequestHandler|HTMLResponse)$'
+files:
+  - src/**/*.py
+  - connectors/**/*.py
+  - evals/**/*.py
+---
+id: no-raw-http-in-core
+language: python
+severity: error
+message: "Raw HTTP client imports are prohibited inside core src/research_harness/**; place compliant REST/SODA/SDMX adapters in connectors/**."
+utils:
+  raw-http-module:
+    kind: dotted_name
+    has:
+      kind: identifier
+      regex: '^(?:requests|httpx|aiohttp|urllib3|ib_async)$'
+rule:
+  any:
+    - all:
+        - any:
+            - kind: import_statement
+            - kind: import_from_statement
+        - has:
+            matches: raw-http-module
+            stopBy: end
+    - kind: import_statement
+      regex: '\burllib\.request\b'
+    - kind: import_from_statement
+      regex: '^from\s+urllib\.request\b|^from\s+urllib\s+import\s+.*\brequest\b'
+files:
+  - src/research_harness/**/*.py
+ignores:
+  - connectors/**
+---
+id: no-captcha-or-antibot-bypass
+language: python
+severity: error
+message: "Stealth scraping, browser-impersonation, or CAPTCHA-bypass import/endpoint strictly prohibited."
+utils:
+  stealth-module:
+    kind: dotted_name
+    has:
+      kind: identifier
+      regex: '^(?:crawlee|impit|browserforge|apify_fingerprint_datapoints|crawl4ai|patchright|playwright_stealth|scrapling|undetected_chromedriver|cloudscraper|curl_cffi|twocaptcha|anticaptcha|capsolver)$'
+rule:
+  any:
+    - all:
+        - any:
+            - kind: import_statement
+            - kind: import_from_statement
+        - has:
+            matches: stealth-module
+            stopBy: end
+    - kind: string_content
+      regex: '(?i)(?:2captcha\.com|api\.capsolver\.com|anti-captcha\.com|2captcha|capsolver)'
+files:
+  - src/**/*.py
+  - connectors/**/*.py
+  - evals/**/*.py
+---
+id: no-live-broker-ports
+language: python
+severity: error
+message: "ADR-0002 violation: live broker endpoint or forbidden broker/CDP port (4001/4002/7496/7497/8796/8798/9223) prohibited."
+rule:
+  any:
+    - kind: string_content
+      regex: '(?i)(?:^|//|[^a-z0-9.-])api\.alpaca\.markets'
+    - kind: string_content
+      regex: '(?i)(?:(?:https?|wss?|tcp)://[^\s"''`]*?:|(?:[A-Za-z0-9.-]+|\[[0-9a-fA-F:]+\]):|^:|--port=)(?:4001|4002|7496|7497|8796|8798|9223)\b'
+files:
+  - src/**/*.py
+  - connectors/**/*.py
+  - evals/**/*.py
+---
+id: ban-wildcard-bind
+language: yaml
+severity: error
+message: "Wildcard 0.0.0.0 bind rejected; bind strictly to loopback 127.0.0.1 or ::1."
+rule:
+  any:
+    - kind: plain_scalar
+      regex: '0\.0\.0\.0'
+    - kind: double_quote_scalar
+      regex: '0\.0\.0\.0'
+    - kind: single_quote_scalar
+      regex: '0\.0\.0\.0'
+ignores:
+  - .github/**
+  - rules/**
+  - tests/ast-grep/**
+---
+id: ban-wildcard-bind-python
+language: python
+severity: error
+message: "Wildcard 0.0.0.0 bind rejected in Python; bind strictly to loopback 127.0.0.1 or ::1."
+rule:
+  kind: string_content
+  regex: '(?:^|//|[^0-9.])0\.0\.0\.0(?:$|[^0-9.])'
+files:
+  - src/**/*.py
+  - connectors/**/*.py
+  - evals/**/*.py
+---
+id: no-exec-eval-sink
+language: python
+severity: error
+message: "Dynamic exec()/eval() sink prohibited under Tier-0 security gate."
+rule:
+  any:
+    - pattern: exec($$$)
+    - pattern: eval($$$)
+files:
+  - src/**/*.py
+  - connectors/**/*.py
+  - evals/**/*.py
+---
+id: no-hardcoded-home-path-python
+language: python
+severity: error
+message: "Hardcoded local user home path prohibited; use Path.home() or $HOME."
+rule:
+  kind: string_content
+  regex: '(?:/[Uu]sers/|/home/|[A-Za-z]:[/\\][Uu]sers[/\\])[A-Za-z0-9._-]+[/\\]'
+files:
+  - src/**/*.py
+  - connectors/**/*.py
+  - evals/**/*.py
+  - tests/**/*.py

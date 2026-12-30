@@ -1,0 +1,74 @@
+{
+  "schema_version": "research.convergence-verdict.v1",
+  "run_id": "2026-12-30T1200Z-nyc-produce-winter",
+  "topic_pack_id": "nyc-local-consumer",
+  "domain": "nyc-local-consumer",
+  "decision_lens": "pareto_mcda_v1",
+  "terminal_state": "CONVERGED",
+  "requires_pit": false,
+  "mac_broker_ports": 0,
+  "zero_scraping_bypass": true,
+  "stc_leak_count": 0,
+  "facets": {
+    "required_total": 3,
+    "required_covered": 3,
+    "optional_total": 1,
+    "optional_covered": 1
+  },
+  "stopping": {
+    "rounds_completed": 3,
+    "max_rounds": 6,
+    "delta_i_history": [
+      0.62,
+      0.04,
+      0.02
+    ],
+    "kendall_tau": 0.98,
+    "chao1_recall": null,
+    "safe_zero_yield_streak": 2,
+    "budget_exhausted": false
+  },
+  "grounding": {
+    "critical_claims_total": 3,
+    "critical_claims_triangulated": 3,
+    "tier3_only_critical_claims": 0,
+    "provenance_cycles": 0,
+    "disconfirmation_query_ratio": 0.375,
+    "required_facets_with_disconfirmation": 3,
+    "citation_precision_fact": 1.0,
+    "strict_hallucination_rate": 0.0,
+    "necessary_fact_recall": 1.0,
+    "unlinked_report_claims": 0
+  },
+  "contradictions": {
+    "suppressed": 0,
+    "unresolved_critical": 0,
+    "total": 1
+  },
+  "freshness": {
+    "ttl_violations": 0,
+    "pit_enforced": true,
+    "pit_violations": 0
+  },
+  "review": {
+    "researcher_families": [
+      "anthropic"
+    ],
+    "verifier_family": "openai",
+    "skeptic_family": "google",
+    "arbiter_family": "openai",
+    "same_family_waiver_permitted": false,
+    "cold_start": true,
+    "blind_skeptic": true,
+    "fix_rounds": 0,
+    "p0": 0,
+    "p1": 0
+  },
+  "artifact_sha256": {
+    "brief": "0b928a1cb4f20cd9b1991c6f692874336da2bd2d537b2c14cc2799d6086b4b90",
+    "evidence_ledger": "290ef9a2f5ea69dbd598dd3028c7fb8e15736fe899411057c6329f7aa0609d30",
+    "claim_graph": "6574d2dc779b8ab249f561782391b0a4caaa107a7a27758690356273be94caa5",
+    "contradictions": "5e14f293e85d27aa071fcd6cfd9bfb97cb1524beeb19e7f17740fe842b7e45c1",
+    "convergence_report": "6499432aca4ed7a3748d63d27b66ed59a1f268a6d0c358fef3b642583245d545"
+  }
+}

@@ -1,0 +1,42 @@
+# Python & uv caches
+.venv/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Docs build output
+site/
+
+# Local private vault bridge & ephemeral campaign/evidence artifacts
+.research-vault.local.toml
+runs/
+campaigns/
+artifacts/
+*.warc.gz
+*.db
+*.sqlite
+*.sqlite-journal
+*.sqlite-shm
+*.sqlite-wal
+
+# Local runtime/secret files (never tracked in Tier-1 public repo)
+.claude/settings.local.json
+.claude/worktrees/
+.env
+.env.*
+.env*
+auth.json
+*.age
+age.txt
+live-age.txt
+fnox.local.toml
+.fnox.local.toml
+
+# OS & generated SBOMs
+.DS_Store
+*.cdx.json

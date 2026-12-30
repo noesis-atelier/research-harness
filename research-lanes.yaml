@@ -1,0 +1,104 @@
+# Decoupled epistemic convergence lanes for noesis-atelier/research-harness.
+# Strictly Ecosystem 2 non-trading (ADR-0002): MAC_BROKER_PORTS=0, loopback 127.0.0.1 only (OFFSET=300).
+schema_version: research.lanes.v1
+ecosystem_boundary: ecosystem2-non-trading
+mac_broker_ports: 0
+port_offset: 300
+same_family_waiver_permitted: false
+reviewer_ineligible_models:
+  - gemini-helium
+
+lanes:
+  - id: lane-1-mece-collection
+    title: MECE Facet Decomposition & Compliant Primary-Source Archival
+    plane: R1+R2
+    consumes_from: []
+    produces_for:
+      - lane-2-claim-grounding
+    agent: claude
+    secondary_agent: codex
+    review_agent: codex
+    models:
+      primary: claude:claude-opus-5-6
+      secondary: codex:gpt-6.3-astra
+      reviewer: codex:gpt-6.3-astra
+      fallback: claude:claude-sonnet-5-6
+    research_hosts:
+      - 127.0.0.1:9200
+      - 127.0.0.1:8310
+    handoff_artifacts:
+      - brief.toml
+      - evidence_ledger.jsonl
+    handoff_gate: compliant_robots_warc_zero_scraping
+
+  - id: lane-2-claim-grounding
+    title: Atomic Claim Graph, Span Grounding & Provenance DAG
+    plane: R3+R4
+    consumes_from:
+      - lane-1-mece-collection
+    produces_for:
+      - lane-3-adversarial-skeptic
+    agent: claude
+    secondary_agent: antigravity
+    review_agent: antigravity
+    models:
+      primary: claude:claude-opus-5-6
+      secondary: antigravity:gemini-4-neon
+      reviewer: antigravity:gemini-4-neon
+      fallback: codex:gpt-6.3-astra
+    research_hosts:
+      - 127.0.0.1:9200
+      - 127.0.0.1:5350
+      - 127.0.0.1:3018
+    handoff_artifacts:
+      - claim_graph.json
+    handoff_gate: char_interval_origin_root_triangulation
+
+  - id: lane-3-adversarial-skeptic
+    title: Cold-Start Blind Red-Team Disconfirmation & Contradiction Accounting
+    plane: R3+R5
+    consumes_from:
+      - lane-2-claim-grounding
+    produces_for:
+      - lane-4-arbiter-and-gates
+    agent: codex
+    secondary_agent: antigravity
+    review_agent: antigravity
+    blind_skeptic: true
+    cold_start: true
+    max_fix_rounds: 2
+    models:
+      primary: codex:gpt-6.3-astra
+      secondary: antigravity:gemini-4-neon
+      reviewer: antigravity:gemini-4-neon
+      fallback: antigravity:gemini-4-carbon
+    research_hosts:
+      - 127.0.0.1:7875
+      - 127.0.0.1:5350
+    handoff_artifacts:
+      - contradictions.json
+    handoff_gate: disconfirmation_quota_and_zero_p0_p1
+
+  - id: lane-4-arbiter-and-gates
+    title: ClaimWriter Compilation, SHA-256 Sealing & Fail-Closed OPA Gate
+    plane: R1+R5
+    consumes_from:
+      - lane-2-claim-grounding
+      - lane-3-adversarial-skeptic
+    produces_for: []
+    agent: antigravity
+    secondary_agent: codex
+    review_agent: codex
+    models:
+      primary: antigravity:gemini-4-neon
+      secondary: codex:gpt-6.3-astra
+      reviewer: codex:gpt-6.3-astra
+      fallback: antigravity:gemini-4-carbon
+    research_hosts:
+      - 127.0.0.1:8310
+      - 127.0.0.1:7875
+      - 127.0.0.1:5350
+    handoff_artifacts:
+      - convergence_report.md
+      - convergence_verdict.json
+    handoff_gate: opa_convergence_gate_allow

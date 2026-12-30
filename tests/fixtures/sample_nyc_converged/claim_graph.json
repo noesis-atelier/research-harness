@@ -1,0 +1,179 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "2026-12-30T1200Z-nyc-produce-winter",
+  "brief_sha256": "0b928a1cb4f20cd9b1991c6f692874336da2bd2d537b2c14cc2799d6086b4b90",
+  "evidence_ledger_sha256": "290ef9a2f5ea69dbd598dd3028c7fb8e15736fe899411057c6329f7aa0609d30",
+  "facet_status": [
+    {
+      "facet_id": "F1_SUPPLY_PROVENANCE",
+      "priority": "required",
+      "covered": true,
+      "disconfirm_queries_run": 1,
+      "claim_count": 1,
+      "gap_notes": ""
+    },
+    {
+      "facet_id": "F2_SANITATION_RECALLS",
+      "priority": "required",
+      "covered": true,
+      "disconfirm_queries_run": 1,
+      "claim_count": 1,
+      "gap_notes": ""
+    },
+    {
+      "facet_id": "F3_PRICE_QUALITY_PARETO",
+      "priority": "required",
+      "covered": true,
+      "disconfirm_queries_run": 1,
+      "claim_count": 1,
+      "gap_notes": ""
+    },
+    {
+      "facet_id": "F4_COMMUNITY_SIGNALS",
+      "priority": "optional",
+      "covered": true,
+      "disconfirm_queries_run": 0,
+      "claim_count": 0,
+      "gap_notes": ""
+    }
+  ],
+  "round_metrics": [
+    {
+      "round": 1,
+      "new_claims": 2,
+      "total_claims": 2,
+      "marginal_novelty": 0.62,
+      "rank_kendall_tau": null,
+      "chao1_estimated_recall": null,
+      "safe_zero_yield_streak": 0,
+      "cost_usd": 0.42,
+      "wall_seconds": 18.4
+    },
+    {
+      "round": 2,
+      "new_claims": 1,
+      "total_claims": 3,
+      "marginal_novelty": 0.04,
+      "rank_kendall_tau": 0.96,
+      "chao1_estimated_recall": null,
+      "safe_zero_yield_streak": 1,
+      "cost_usd": 0.35,
+      "wall_seconds": 14.2
+    },
+    {
+      "round": 3,
+      "new_claims": 0,
+      "total_claims": 3,
+      "marginal_novelty": 0.02,
+      "rank_kendall_tau": 0.98,
+      "chao1_estimated_recall": null,
+      "safe_zero_yield_streak": 2,
+      "cost_usd": 0.21,
+      "wall_seconds": 9.8
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "C-0001",
+      "facet_id": "F1_SUPPLY_PROVENANCE",
+      "criticality": "critical",
+      "statement": "Union Square Greenmarket and Grand Army Plaza Greenmarket operate year-round in December 2026 with verified Hudson Valley winter storage crops.",
+      "scope_qualifiers": "Manhattan and Brooklyn flagship GrowNYC sites as of 2026-12-30",
+      "supporting_evidence_ids": ["E-0001", "E-0002"],
+      "contradicting_evidence_ids": [],
+      "independent_origin_ids": [
+        "gov:nyc-opendata:8vwk-6iz2:winter-2026",
+        "gov:usda-ams:mars-2314:2026-12-29"
+      ],
+      "effective_independent_sources": 2,
+      "highest_source_tier": 0,
+      "is_tier0_sole_authority": false,
+      "entailment_verdict": "SUPPORTED",
+      "freshness_valid": true,
+      "pit_valid": true,
+      "calibration_confidence": 0.96,
+      "verified_by_model": "gpt-6.3-astra",
+      "verified_by_family": "openai"
+    },
+    {
+      "claim_id": "C-0002",
+      "facet_id": "F2_SANITATION_RECALLS",
+      "criticality": "critical",
+      "statement": "Shortlisted NYC retail produce venues hold current DOHMH Grade A status and zero ongoing FDA/USDA recalls affect regional winter storage produce as of 2026-12-30.",
+      "scope_qualifiers": "NYC DOHMH 43nn-pn8j and FDA ongoing food enforcement checks",
+      "supporting_evidence_ids": ["E-0004", "E-0005"],
+      "contradicting_evidence_ids": [],
+      "independent_origin_ids": [
+        "gov:nyc-dohmh:43nn-pn8j:2026-12-29",
+        "gov:fda:food-enforcement:2026-12-30"
+      ],
+      "effective_independent_sources": 2,
+      "highest_source_tier": 0,
+      "is_tier0_sole_authority": false,
+      "entailment_verdict": "SUPPORTED",
+      "freshness_valid": true,
+      "pit_valid": true,
+      "calibration_confidence": 0.97,
+      "verified_by_model": "gpt-6.3-astra",
+      "verified_by_family": "openai"
+    },
+    {
+      "claim_id": "C-0003",
+      "facet_id": "F3_PRICE_QUALITY_PARETO",
+      "criticality": "critical",
+      "statement": "Union Square Greenmarket and Chinatown Hunts Point-supplied markets form the non-dominated winter produce Pareto frontier with normal MTA subway headway.",
+      "scope_qualifiers": "USDA AMS MARS 2315 pricing and MTA GTFS-RT Dec 30 2026",
+      "supporting_evidence_ids": ["E-0006", "E-0007"],
+      "contradicting_evidence_ids": [],
+      "independent_origin_ids": [
+        "gov:usda-ams:mars-2315:2026-12-29",
+        "gov:mta:gtfs-rt:2026-12-30T1130Z"
+      ],
+      "effective_independent_sources": 2,
+      "highest_source_tier": 0,
+      "is_tier0_sole_authority": false,
+      "entailment_verdict": "SUPPORTED",
+      "freshness_valid": true,
+      "pit_valid": true,
+      "calibration_confidence": 0.95,
+      "verified_by_model": "gpt-6.3-astra",
+      "verified_by_family": "openai"
+    }
+  ],
+  "decision_lens": "pareto_mcda_v1",
+  "decision_payload": {
+    "pareto_frontier": [
+      {
+        "candidate": "Union Square Greenmarket",
+        "scores": {
+          "measured_performance": 95,
+          "reliability_repairability": 90,
+          "total_cost_of_ownership": 72,
+          "safety_regulatory_cleanliness": 98,
+          "locality_seasonality_access": 98
+        }
+      },
+      {
+        "candidate": "Chinatown Hunts Point Markets",
+        "scores": {
+          "measured_performance": 82,
+          "reliability_repairability": 84,
+          "total_cost_of_ownership": 96,
+          "safety_regulatory_cleanliness": 92,
+          "locality_seasonality_access": 90
+        }
+      }
+    ],
+    "weight_sensitivity_flips": [
+      {
+        "perturbation": "total_cost_of_ownership +20%",
+        "top_candidate": "Chinatown Hunts Point Markets"
+      },
+      {
+        "perturbation": "measured_performance +20%",
+        "top_candidate": "Union Square Greenmarket"
+      }
+    ],
+    "exclusions": []
+  }
+}

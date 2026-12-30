@@ -1,0 +1,152 @@
+id: ban-legacy-and-banned-imports
+valid:
+  - |
+    import pydantic
+    from pathlib import Path
+    import duckdb
+    import polars as pl
+invalid:
+  - |
+    import langchain
+  - |
+    from langgraph.graph import StateGraph
+  - |
+    import litellm
+  - |
+    import yfinance as yf
+  - |
+    from ib_async import IB
+  - |
+    import fitz
+---
+id: no-custom-dashboard-server
+valid:
+  - |
+    import json
+    from urllib.parse import urlparse
+    import pydantic
+invalid:
+  - |
+    import fastapi
+  - |
+    from flask import Flask
+  - |
+    from starlette.applications import Starlette
+  - |
+    import uvicorn
+  - |
+    import http.server
+  - |
+    from http import server
+  - |
+    class MyHandler(BaseHTTPRequestHandler):
+        pass
+---
+id: no-raw-http-in-core
+valid:
+  - |
+    import json
+    import tomllib
+    from pathlib import Path
+invalid:
+  - |
+    import httpx
+  - |
+    from requests import get
+  - |
+    import aiohttp
+  - |
+    import urllib.request
+  - |
+    from urllib import request
+---
+id: no-captcha-or-antibot-bypass
+valid:
+  - |
+    from protego import Protego
+    import trafilatura
+    from warcio.archiveiterator import ArchiveIterator
+invalid:
+  - |
+    import crawlee
+  - |
+    from impit import Client
+  - |
+    import browserforge
+  - |
+    import crawl4ai
+  - |
+    import patchright
+  - |
+    from playwright_stealth import stealth_sync
+  - |
+    import scrapling
+  - |
+    import undetected_chromedriver
+  - |
+    import cloudscraper
+  - |
+    from curl_cffi import requests
+  - |
+    SOLVER = "https://2captcha.com/in.php"
+  - |
+    SOLVER = "https://api.capsolver.com/createTask"
+---
+id: no-live-broker-ports
+valid:
+  - |
+    URL = "http://127.0.0.1:8310"
+    FORBIDDEN = {4001, 4002, 7496, 7497, 8796, 8798, 9223}
+invalid:
+  - |
+    ENDPOINT = "https://api.alpaca.markets/v2/orders"
+  - |
+    GATEWAY = "tcp://127.0.0.1:7497"
+  - |
+    CDP = "http://127.0.0.1:9223"
+  - |
+    ADDR = "127.0.0.1:4001"
+---
+id: ban-wildcard-bind
+valid:
+  - |
+    host: 127.0.0.1
+    port: 8310
+invalid:
+  - |
+    host: 0.0.0.0
+  - |
+    listen: "0.0.0.0:5350"
+---
+id: ban-wildcard-bind-python
+valid:
+  - |
+    HOST = "127.0.0.1"
+    IPV6_HOST = "::1"
+invalid:
+  - |
+    HOST = "0.0.0.0"
+  - |
+    BIND = "http://0.0.0.0:8310"
+---
+id: no-exec-eval-sink
+valid:
+  - |
+    data = json.loads(raw)
+    val = int("42")
+invalid:
+  - |
+    exec("print(1)")
+  - |
+    eval("1 + 1")
+---
+id: no-hardcoded-home-path-python
+valid:
+  - |
+    from pathlib import Path
+    cache = Path.home() / ".cache" / "research-harness"
+invalid:
+  - |
+    bad_linux = "/home/alice/project"
+  - |
+    bad_mac = "/Users/bob/repo"

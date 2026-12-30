@@ -1,0 +1,131 @@
+schema_version = "research.ecosystem-manifest.v1"
+
+[meta]
+hub_repo = "noesis-atelier/research-harness"
+org_control_plane = "noesis-atelier/.github"
+layer_a_foundation = "seathatflowsinourveins/sota-harness"
+ecosystem = "ecosystem_2_non_trading"
+adr_isolation = "ADR-0002"
+mac_broker_ports = 0
+port_offset = 300
+spdx_firewall = "PERMISSIVE_OSI_ONLY"
+tier = "tier_1_public"
+profile = "advanced"
+verified_at = "2026-12-30"
+
+[upstream_pins]
+sota_harness_sha = "ba5e7e9cfc0f1d0eba76bb9c295fdeec2a5534e9"
+org_control_plane_sha = "bdc10fc4a8dd3709dfd0ada380cb64e7b2ca760e"
+compounding_research_sha = "7088ef4af866e774fc4a6fe7adc717acb7aade86"
+
+[budget]
+max_prod_loc = 900
+max_module_loc = 250
+max_adrs = 8
+agents_md_max_lines = 45
+agents_md_max_chars = 1600
+max_builtin_pack_loc = 200
+
+[frontier_models]
+allowed = [
+  "claude-opus-5-6",
+  "claude-sonnet-5-6",
+  "gpt-6.3-astra",
+  "gemini-4-neon",
+  "gemini-4-carbon",
+  "gemini-4-hydrogen",
+  "gemini-helium",
+  "embeddinggemma-2:740m",
+]
+reviewer_ineligible = ["gemini-helium", "embeddinggemma-2:740m"]
+local_embedding_only = "embeddinggemma-2:740m"
+local_embedding_endpoint = "http://127.0.0.1:11434"
+same_family_waiver_permitted = false
+
+[network]
+allowed_hosts = ["127.0.0.1", "::1"]
+forbidden_ports = [4001, 4002, 7496, 7497, 8796, 8798, 9223]
+ports = { zensical = 8310, mlflow = 5350, inspect = 7875, marimo = 3018, xerj = 9200 }
+
+[private_vault]
+# Wave-1 Tier-2 PRIVATE companion repository (Actions=OFF -> 0 private CI burn).
+# Attached locally via .gitignore'd .research-vault.local.toml; never fetched in public CI.
+repo = "noesis-atelier/research-vault"
+tier = "tier_2_private"
+profile = "standard"
+github_actions_enabled = false
+local_link_file = ".research-vault.local.toml"
+required_in_public_ci = false
+
+[packs.builtin.general_universal]
+topic_pack_id = "general-universal"
+path = "packs/general-universal/topic-pack.toml"
+contract_version = "research-harness.topic-pack.v1"
+decision_lens = "custom_rubric_v1"
+requires_pit = false
+
+[packs.builtin.nyc_local_consumer]
+topic_pack_id = "nyc-local-consumer"
+path = "packs/nyc-local-consumer/topic-pack.toml"
+contract_version = "research-harness.topic-pack.v1"
+decision_lens = "pareto_mcda_v1"
+requires_pit = false
+
+[packs.builtin.tech_incentives]
+topic_pack_id = "tech-incentives"
+path = "packs/tech-incentives/topic-pack.toml"
+contract_version = "research-harness.topic-pack.v1"
+decision_lens = "eligibility_roi_v1"
+requires_pit = false
+
+[packs.builtin.fda_biomed]
+topic_pack_id = "fda-biomed"
+path = "packs/fda-biomed/topic-pack.toml"
+contract_version = "research-harness.topic-pack.v1"
+decision_lens = "grade_reg_tree_v1"
+requires_pit = false
+
+[packs.builtin.macro_public_filings]
+topic_pack_id = "macro-public-filings"
+path = "packs/macro-public-filings/topic-pack.toml"
+contract_version = "research-harness.topic-pack.v1"
+decision_lens = "pit_falsification_v1"
+requires_pit = true
+
+[spokes.promotion_targets.fda_biomed]
+# Wave-2 split-ready public spoke promotion target under Split Criteria C1-C5 (C2 weight, C3 API churn).
+topic_pack_id = "fda-biomed"
+target_repo = "noesis-atelier/research-pack-biomed"
+tier = "tier_1_public"
+profile = "standard"
+contract_version = "research-harness.topic-pack.v1"
+split_criteria = ["C2", "C3"]
+status = "wave2_split_ready"
+active = false
+required_in_public_ci = false
+
+[spokes.promotion_targets.macro_public_filings]
+# Wave-2 split-ready public spoke promotion target under Split Criteria C1-C5 (C3 API churn, C4 isolation).
+# Strictly read-only public economic & SEC/agency filings ONLY; active trading lives strictly outside noesis-atelier.
+topic_pack_id = "macro-public-filings"
+target_repo = "noesis-atelier/research-pack-macro-filings"
+tier = "tier_1_public"
+profile = "standard"
+contract_version = "research-harness.topic-pack.v1"
+adr0002_non_trading = true
+requires_pit = true
+split_criteria = ["C3", "C4"]
+status = "wave2_split_ready"
+active = false
+required_in_public_ci = false
+
+[upgrade_triggers]
+# Non-default optional OSI triggers (installed only when explicit workload threshold is met).
+# Note: searxng (AGPL-3.0) is strictly excluded from core repo; only an unlinked disabled-by-default opt-in trigger.
+js_portal_renderer = { package = "playwright>=1.66.1", spdx = "Apache-2.0", trigger = "js_only_official_agency_portal_with_robots_txt" }
+bulk_cpu_archive_extractor = { package = "xberg>=1.5.5", spdx = "MIT", trigger = "gt_500_docs_per_run_or_nested_regulatory_archives" }
+media_content_credentials = { package = "c2pa-python>=0.39.2", spdx = "MIT OR Apache-2.0", trigger = "visual_or_pdf_c2pa_authenticity_check" }
+embedded_cypher_graph = { package = "ladybug>=0.24.1", spdx = "MIT", trigger = "duckpgq_cypher_or_scale_limit" }
+rdf_star_ontology_store = { package = "pyoxigraph>=0.5.14", spdx = "MIT OR Apache-2.0", trigger = "w3c_provo_or_biomed_sparql_ontology" }
+multi_user_postgres_graph = { packages = ["pgvector>=1.0.0", "apache-age>=1.8.0-rc0"], spdx = "PostgreSQL AND Apache-2.0", trigger = "shared_multi_user_postgres_scaling" }
+non_python_mcp_tls_replay = { package = "mitmproxy>=12.3.2", spdx = "MIT", trigger = "ts_or_go_mcp_offline_cassette_capture" }

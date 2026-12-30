@@ -1,0 +1,31 @@
+{
+  "context": {
+    "fileName": [
+      "AGENTS.md",
+      "GEMINI.md"
+    ]
+  },
+  "mcpServers": {
+    "codebase-memory": {
+      "command": "codebase-memory-mcp",
+      "args": [],
+      "env": {
+        "CBM_CACHE_DIR": "${HOME}/.cache/research-harness/cbm",
+        "CBM_RUNTIME_DIR": "${HOME}/.cache/research-harness/cbm"
+      }
+    },
+    "xerj": {
+      "command": "xerj",
+      "args": [
+        "mcp",
+        "--no-autostart",
+        "--disable-feedback"
+      ],
+      "env": {
+        "XERJ_URL": "http://127.0.0.1:9200",
+        "XERJ_PREFIX": "research-harness",
+        "XERJ_DISABLE_FEEDBACK": "true"
+      }
+    }
+  }
+}

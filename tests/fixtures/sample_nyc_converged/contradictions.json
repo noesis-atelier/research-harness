@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "2026-12-30T1200Z-nyc-produce-winter",
+  "skeptic_model": "gemini-4-neon",
+  "skeptic_family": "google",
+  "contradictions": [
+    {
+      "conflict_id": "X-0001",
+      "claim_ids": ["C-0003"],
+      "conflict_type": "value_tradeoff",
+      "severity": "minor",
+      "position_a": {
+        "summary": "Union Square Greenmarket maximizes verified NY/NJ farm provenance.",
+        "steelman_argument": "Direct farm-stand sourcing verified by NYC Open Data and USDA NY origin reports maximizes freshness for storage apples and winter greens.",
+        "evidence_ids": ["E-0001", "E-0002"],
+        "highest_source_tier": 0
+      },
+      "position_b": {
+        "summary": "Chinatown wholesale-adjacent grocers offer lower unit prices per pound.",
+        "steelman_argument": "USDA Hunts Point wholesale pass-through yields 25-40% lower retail unit pricing on winter brassicas and root vegetables.",
+        "evidence_ids": ["E-0006"],
+        "highest_source_tier": 0
+      },
+      "disconfirmation_query_ids": ["Q-0007"],
+      "status": "RESOLVED",
+      "resolution_basis": "Pareto frontier preserves both options as non-dominated across Price vs Provenance axes with explicit weight-sensitivity flips.",
+      "decision_sensitivity_impact": "Shifting price weight +20% ranks Chinatown grocers #1; shifting farm provenance +20% ranks Union Square Greenmarket #1.",
+      "suppressed": false
+    }
+  ]
+}

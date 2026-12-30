@@ -1,0 +1,197 @@
+# Tech Landscape & Incentives Pack (research-harness.topic-pack.v1).
+# 2026 transitions: USPTO ODP v1, developer.nlr.gov, SBIR CSV/P.L. 119-83, OBBB/Notice 2026-15, OpenAlex key.
+schema_version = "research-harness.topic-pack.v1"
+
+[pack]
+id = "tech-incentives"
+name = "Tech Landscape & Federal/NY/NYC Incentives"
+version = "1.0.0"
+visibility = "tier1-public"
+private_vault = false
+ecosystem_boundary = "ecosystem2-non-trading"
+max_broker_ports = 0
+requires_pit = false
+owners = ["research-harness-maintainers"]
+tags = ["grants", "sbir", "tax-credits", "uspto-odp", "openalex", "ny-esd", "eligibility-roi"]
+
+[compliance]
+allow_html_scraping = false
+allow_captcha_bypass = false
+honor_robots_txt = true
+archive_warc = true
+prompt_injection_untrusted_text = true
+allowed_spdx_licenses = ["MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "0BSD", "MPL-2.0", "PostgreSQL", "NCSA"]
+banned_packages = ["langchain", "langgraph", "litellm", "yfinance", "ccxt", "ib-async", "crawlee", "impit", "browserforge", "crawl4ai", "patchright", "scrapling", "pymupdf"]
+banned_extras = ["pydantic-ai-harness[prefect]", "docling-mcp[smolagents]", "pyeuropepmc[agentic]", "pyeuropepmc[ui]", "pyeuropepmc[all]"]
+disclaimers = ["Informational incentive and technology research only; confirm tax/grant filings with qualified legal and CPA counsel."]
+
+[source_tiers]
+T0_primary_official = 1.00
+T1_peer_reviewed_lab = 0.85
+T2_specialist_editorial = 0.55
+T3_community_signal = 0.20
+min_independent_t0_sources = 2
+allow_t3_as_sole_support = false
+
+[freshness]
+default_ttl_hours = 168
+breaking_ttl_hours = 24
+regulatory_ttl_hours = 24
+structural_ttl_hours = 720
+
+[[connectors]]
+id = "grants_usaspending_sam"
+tier = "T0"
+execution_layer = "connectors_adapter"
+protocol = "rest_json"
+base_url = "https://api.grants.gov/v1/api"
+endpoints = ["/search2", "/fetchOpportunity"]
+secondary_urls = ["https://api.usaspending.gov/api/v2/search/spending_by_award/", "https://api.sam.gov/opportunities/v2/search", "https://api.sam.gov/entity-information/v2/entities"]
+auth_mode = "api_key_query"
+env_var = "SAM_GOV_API_KEY"
+freshness_ttl_hours = 24
+rate_limit = { requests_per_sec = 1.0, sam_day_no_role = 10, sam_day_role = 1000 }
+[[connectors]]
+id = "sbir_bulk_nsf_nih"
+tier = "T0"
+execution_layer = "connectors_adapter"
+protocol = "bulk_csv_zip"
+base_url = "https://www.research.gov/awardapi-service/v1"
+endpoints = ["/awards.json"]
+secondary_urls = ["https://www.sbir.gov/", "https://api.reporter.nih.gov/v2/projects/search"]
+auth_mode = "none"
+freshness_ttl_hours = 168
+rate_limit = { requests_per_sec = 1.0, max_concurrent = 1 }
+[[connectors]]
+id = "doe_nlr_and_statutory"
+tier = "T0"
+execution_layer = "connectors_adapter"
+protocol = "rest_json"
+base_url = "https://api.govinfo.gov"
+endpoints = ["/collections", "/packages", "/search"]
+secondary_urls = ["https://developer.nlr.gov/api/", "https://www.federalregister.gov/api/v1/documents.json", "https://www.irs.gov/irb/", "https://www.nist.gov/chips"]
+auth_mode = "api_key_header"
+env_var = "DATA_GOV_API_KEY"
+freshness_ttl_hours = 24
+rate_limit = { requests_per_hour = 1000, max_concurrent = 2 }
+[[connectors]]
+id = "ny_esd_nyserda_nycedc"
+tier = "T0"
+execution_layer = "connectors_adapter"
+protocol = "socrata_soda"
+base_url = "https://data.ny.gov"
+endpoints = ["/resource/26ei-n4eb.json", "/resource/2e6c-s6fp.json"]
+secondary_urls = ["https://esd.ny.gov", "https://edc.nyc"]
+auth_mode = "api_key_header"
+env_var = "NY_OPEN_DATA_APP_TOKEN"
+freshness_ttl_hours = 720
+rate_limit = { requests_per_sec = 1.0, max_concurrent = 2 }
+[[connectors]]
+id = "uspto_odp_v1"
+tier = "T0"
+execution_layer = "connectors_adapter"
+protocol = "rest_json"
+base_url = "https://api.uspto.gov/api/v1"
+endpoints = ["/patent/applications/search", "/patent/applications/"]
+auth_mode = "api_key_header"
+env_var = "USPTO_ODP_API_KEY"
+freshness_ttl_hours = 168
+rate_limit = { requests_per_sec = 4.0, max_concurrent = 1, retry_after_floor_s = 5 }
+[[connectors]]
+id = "scholarly_and_github"
+tier = "T1"
+execution_layer = "connectors_adapter"
+protocol = "rest_json"
+base_url = "https://api.openalex.org"
+endpoints = ["/works", "/sources", "/funders"]
+secondary_urls = ["https://api.semanticscholar.org/graph/v1/", "https://export.arxiv.org/api/query", "https://api.github.com"]
+auth_mode = "api_key_query"
+env_var = "OPENALEX_API_KEY"
+freshness_ttl_hours = 24
+rate_limit = { requests_per_sec = 10.0, max_concurrent = 2, retry_after_floor_s = 3 }
+
+[[mcp_servers]]
+id = "funding_finder_mcp"
+github_slug = "Thel-Consulting/funding-finder-mcp"
+spdx_license = "MIT"
+command = "uvx"
+args = ["--from", "funding-finder-mcp", "funding-finder-mcp"]
+read_only = true
+owns_sources = ["grants_usaspending_sam", "sbir_bulk_nsf_nih"]
+[[mcp_servers]]
+id = "uspto_patent_mcp"
+github_slug = "riemannzeta/patent_mcp_server"
+spdx_license = "MIT"
+command = "uvx"
+args = ["--from", "patent-mcp-server", "patent-mcp-server"]
+read_only = true
+owns_sources = ["uspto_odp_v1"]
+env_vars = ["USPTO_ODP_API_KEY"]
+[[mcp_servers]]
+id = "github_mcp"
+github_slug = "github/github-mcp-server"
+spdx_license = "MIT"
+command = "github-mcp-server"
+args = ["stdio"]
+read_only = true
+owns_sources = ["github_api"]
+env_vars = ["GITHUB_TOKEN"]
+[[mcp_servers]]
+id = "arxiv_mcp"
+github_slug = "blazickjp/arxiv-mcp-server"
+spdx_license = "Apache-2.0"
+command = "uvx"
+args = ["arxiv-mcp-server"]
+read_only = true
+owns_sources = ["arxiv_api"]
+[[mcp_servers]]
+id = "openalex_mcp"
+github_slug = "cyanheads/openalex-mcp-server"
+spdx_license = "Apache-2.0"
+command = "npx"
+args = ["-y", "openalex-mcp-server"]
+read_only = true
+owns_sources = ["scholarly_and_github"]
+env_vars = ["OPENALEX_API_KEY"]
+[[mcp_servers]]
+id = "semantic_scholar_mcp"
+github_slug = "zongmin-yu/semantic-scholar-fastmcp-mcp-server"
+spdx_license = "MIT"
+command = "uvx"
+args = ["--from", "semantic-scholar-fastmcp-mcp-server", "semantic-scholar-mcp"]
+read_only = true
+owns_sources = ["semantic_scholar"]
+env_vars = ["SEMANTIC_SCHOLAR_API_KEY"]
+
+[[disconfirmation_checks]]
+id = "foreign_risk_pfe_disqualification"
+severity = "blocking"
+description = "Screen P.L. 119-83 SBIR foreign-risk rules and P.L. 119-21 / IRS Notice 2026-15 PFE material-assistance & 10-yr recapture triggers."
+target_connectors = ["doe_nlr_and_statutory", "sbir_bulk_nsf_nih"]
+[[disconfirmation_checks]]
+id = "anti_double_dipping_stacking_audit"
+severity = "blocking"
+description = "Verify IRC Sec 41 funded-research wage exclusions against SBIR/STTR grants, NY ESD Excelsior, and NYC QETC caps."
+target_connectors = ["doe_nlr_and_statutory", "ny_esd_nyserda_nycedc"]
+[[disconfirmation_checks]]
+id = "sam_uei_and_pitch_lead_time"
+severity = "warning"
+description = "Subtract SAM.gov UEI (2-4w), NSF Project Pitch (3-4w), and FY2027 agency caps from solicitation deadlines."
+target_connectors = ["grants_usaspending_sam"]
+
+[rubric]
+decision_lens = "eligibility_roi_v1"
+require_sensitivity_table = true
+require_uncertainty_matrix_on_conflict = true
+criteria = [
+  { id = "binary_eligibility_compliance", weight = 0.35, scale = "0..100" },
+  { id = "stacking_cleanliness", weight = 0.20, scale = "0..100" },
+  { id = "deadline_lead_time_feasibility", weight = 0.15, scale = "0..100" },
+  { id = "risk_adjusted_net_npv", weight = 0.30, scale = "0..100" },
+]
+
+[convergence_overrides]
+min_chao1_recall = 0.90
+min_disconfirmation_query_ratio = 0.25
+max_unresolved_blocking_contradictions = 0
+max_cost_usd_per_run = 6.00

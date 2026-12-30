@@ -1,0 +1,5 @@
+# Time-bounded OSV exceptions only.
+[[IgnoredVulns]]
+id = "GHSA-rr9w-vmjp-9cg9"
+effectiveUntil = 2027-02-28
+reason = "Upstream pillow 13.0.0 is the latest release as of 2026-12-30 with no fixed version published; ImageMath is unused; medium severity (CVSS 5.7)."

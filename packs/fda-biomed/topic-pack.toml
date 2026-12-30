@@ -1,0 +1,174 @@
+# FDA & Biomedical Regulatory Pack (research-harness.topic-pack.v1).
+# Wave-2 spoke split-ready (target: noesis-atelier/research-pack-biomed under C2/C3).
+schema_version = "research-harness.topic-pack.v1"
+
+[pack]
+id = "fda-biomed"
+name = "FDA & Biomedical Regulatory Research"
+version = "1.0.0"
+visibility = "tier1-public"
+private_vault = false
+ecosystem_boundary = "ecosystem2-non-trading"
+max_broker_ports = 0
+requires_pit = false
+owners = ["research-harness-maintainers"]
+tags = ["fda", "openfda", "clinical-trials", "pubmed", "europe-pmc", "grade", "wave2-spoke-ready"]
+
+[compliance]
+allow_html_scraping = false
+allow_captcha_bypass = false
+honor_robots_txt = true
+archive_warc = true
+prompt_injection_untrusted_text = true
+allowed_spdx_licenses = ["MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "0BSD", "MPL-2.0", "PostgreSQL", "NCSA"]
+banned_packages = ["langchain", "langchain-core", "langgraph", "crewai", "litellm", "yfinance", "ccxt", "ib-async", "crawlee", "impit", "browserforge", "crawl4ai", "patchright", "scrapling", "pymupdf"]
+banned_extras = ["pydantic-ai-harness[prefect]", "docling-mcp[smolagents]", "pyeuropepmc[agentic]", "pyeuropepmc[ui]", "pyeuropepmc[all]"]
+disclaimers = [
+  "Informational regulatory and biomedical literature synthesis only; not clinical, medical, or legal advice.",
+  "openFDA FAERS/MAUDE reports are hypothesis-generating only and cannot establish causality or incidence rates.",
+]
+
+[source_tiers]
+T0_primary_official = 1.00
+T1_peer_reviewed_lab = 0.85
+T2_specialist_editorial = 0.55
+T3_community_signal = 0.20
+min_independent_t0_sources = 2
+allow_t3_as_sole_support = false
+
+[freshness]
+default_ttl_hours = 24
+breaking_ttl_hours = 6
+regulatory_ttl_hours = 24
+structural_ttl_hours = 720
+
+[[connectors]]
+id = "openfda_core"
+tier = "T0"
+execution_layer = "connectors_adapter"
+protocol = "rest_json"
+base_url = "https://api.fda.gov"
+endpoints = ["/drug/event.json", "/drug/label.json", "/drug/drugsfda.json", "/drug/enforcement.json", "/drug/orangebook.json", "/drug/shortages.json", "/device/510k.json", "/device/pma.json", "/device/recall.json", "/device/enforcement.json", "/food/enforcement.json", "/transparency/crl.json"]
+auth_mode = "api_key_query"
+env_var = "OPENFDA_API_KEY"
+enforce_protego_robots = true
+freshness_ttl_hours = 24
+pit_timestamp_field = "meta.last_updated"
+rate_limit = { requests_per_min = 240, requests_per_day_keyless = 1000, requests_per_day_authed = 120000, max_concurrent = 2 }
+[[connectors]]
+id = "clinicaltrials_v2"
+tier = "T0"
+execution_layer = "connectors_adapter"
+protocol = "rest_json"
+base_url = "https://clinicaltrials.gov/api/v2"
+endpoints = ["/studies", "/version", "/stats/size"]
+auth_mode = "none"
+enforce_protego_robots = true
+freshness_ttl_hours = 24
+rate_limit = { requests_per_sec = 2.0, max_concurrent = 2 }
+[[connectors]]
+id = "ncbi_eutils"
+tier = "T1"
+execution_layer = "connectors_adapter"
+protocol = "rest_json"
+base_url = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
+endpoints = ["/esearch.fcgi", "/esummary.fcgi", "/efetch.fcgi", "/elink.fcgi"]
+auth_mode = "api_key_query"
+env_var = "NCBI_API_KEY"
+enforce_protego_robots = true
+freshness_ttl_hours = 24
+rate_limit = { requests_per_sec = 3.0, requests_per_sec_authed = 10.0, hard_result_cap = 9999 }
+[[connectors]]
+id = "europe_pmc"
+tier = "T1"
+execution_layer = "connectors_adapter"
+protocol = "rest_json"
+base_url = "https://www.ebi.ac.uk/europepmc/webservices/rest"
+endpoints = ["/search", "/MED/{id}/fullTextXML", "/PMC/{id}/fullTextXML"]
+auth_mode = "none"
+enforce_protego_robots = true
+freshness_ttl_hours = 24
+rate_limit = { requests_per_sec = 2.0, max_concurrent = 1 }
+pagination = { style = "cursor_mark", max_page_size = 1000 }
+[[connectors]]
+id = "dailymed_and_rxnav"
+tier = "T0"
+execution_layer = "connectors_adapter"
+protocol = "rest_json"
+base_url = "https://dailymed.nlm.nih.gov/dailymed/services/v2"
+endpoints = ["/spls.json", "/spls/{SETID}/history.json"]
+secondary_urls = ["https://rxnav.nlm.nih.gov/REST/rxcui.json", "https://rxnav.nlm.nih.gov/REST/approximateTerm.json"]
+auth_mode = "none"
+enforce_protego_robots = true
+freshness_ttl_hours = 24
+rate_limit = { requests_per_sec = 2.0, max_concurrent = 2 }
+[[connectors]]
+id = "fedreg_regulations_orange_purple"
+tier = "T0"
+execution_layer = "connectors_adapter"
+protocol = "rest_json"
+base_url = "https://api.regulations.gov/v4"
+endpoints = ["/dockets", "/documents", "/comments"]
+secondary_urls = ["https://www.federalregister.gov/api/v1/documents.json", "https://purplebooksearch.fda.gov/downloads"]
+auth_mode = "api_key_header"
+env_var = "DATA_GOV_API_KEY"
+enforce_protego_robots = true
+freshness_ttl_hours = 24
+rate_limit = { requests_per_hour = 1000, max_concurrent = 2 }
+
+[[mcp_servers]]
+id = "biomcp"
+github_slug = "genomoncology/biomcp"
+spdx_license = "MIT"
+runtime = "native_rust_binary"
+transport = "stdio"
+command = "biomcp"
+args = ["run"]
+isolated_uvx = false
+read_only = true
+owns_sources = ["openfda_core", "clinicaltrials_v2", "ncbi_eutils", "europe_pmc"]
+env_vars = ["NCBI_API_KEY", "OPENFDA_API_KEY"]
+[[mcp_servers]]
+id = "aact_clinicaltrials_mcp"
+github_slug = "navisbio/AACT_clinicaltrials_MCP"
+spdx_license = "MIT"
+transport = "stdio"
+command = "uvx"
+args = ["--from", "aact-clinicaltrials-mcp", "aact-mcp"]
+isolated_uvx = false
+read_only = true
+owns_sources = ["aact_sql_portfolio"]
+env_vars = ["AACT_DB_USER"]
+
+[[disconfirmation_checks]]
+id = "pubmed_crossref_retraction_gate"
+severity = "blocking"
+description = "Cross-check every cited PMID/DOI against PubMed Retracted Publication status and Crossref Crossmark; fail/downgrade any retracted citation."
+target_connectors = ["ncbi_eutils", "europe_pmc"]
+[[disconfirmation_checks]]
+id = "unreported_completed_trials_bias"
+severity = "blocking"
+description = "Query ClinicalTrials.gov v2 for COMPLETED trials with hasResults=false to audit publication bias before GRADE certainty scoring."
+target_connectors = ["clinicaltrials_v2"]
+[[disconfirmation_checks]]
+id = "crl_and_spl_boxed_warning_audit"
+severity = "warning"
+description = "Audit openFDA /transparency/crl.json, /drug/shortages.json, and DailyMed SPL boxed-warning diffs for hidden CMC/safety risk."
+target_connectors = ["openfda_core", "dailymed_and_rxnav"]
+
+[rubric]
+decision_lens = "grade_reg_tree_v1"
+require_sensitivity_table = false
+require_uncertainty_matrix_on_conflict = true
+criteria = [
+  { id = "grade_certainty", weight = 0.45, scale = ["Very Low", "Low", "Moderate", "High"] },
+  { id = "regulatory_pathway_risk", weight = 0.30, scale = "0..100" },
+  { id = "safety_pharmacovigilance", weight = 0.15, scale = "0..100" },
+  { id = "ip_exclusivity_runway", weight = 0.10, scale = "0..100" },
+]
+
+[convergence_overrides]
+min_claim_triangulation_ratio = 0.90
+max_unresolved_blocking_contradictions = 0
+forbid_preprints_as_high_grade = true
+max_cost_usd_per_run = 8.00

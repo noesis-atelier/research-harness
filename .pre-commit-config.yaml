@@ -1,0 +1,78 @@
+# Compatible with j178/prek 0.6.2+ (pure upstream hooks + repo-local manifest/policy checks).
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-format
+        name: ruff format check
+        entry: uv run --no-sync ruff format --check
+        language: system
+        types: [python]
+      - id: ruff-check
+        name: ruff lint
+        entry: uv run --no-sync ruff check
+        language: system
+        types: [python]
+      - id: ty-check
+        name: ty type check
+        entry: uv run --no-sync ty check
+        language: system
+        pass_filenames: false
+      - id: ast-grep
+        name: ast-grep structural guard
+        entry: ast-grep scan --config sgconfig.yml
+        language: system
+        pass_filenames: false
+      - id: ast-grep-test
+        name: ast-grep rule tests
+        entry: ast-grep test --config sgconfig.yml --skip-snapshot-tests
+        language: system
+        pass_filenames: false
+      - id: opa-test
+        name: opa policy test
+        entry: opa test --fail-on-empty policy
+        language: system
+        pass_filenames: false
+      - id: actionlint
+        name: actionlint workflows
+        entry: actionlint
+        language: system
+        files: ^\.github/workflows/
+        pass_filenames: false
+      - id: zizmor
+        name: zizmor workflow audit
+        entry: env ZIZMOR_OFFLINE=true zizmor --offline --strict-collection --persona=pedantic .
+        language: system
+        pass_filenames: false
+      - id: gitleaks
+        name: gitleaks secret scan
+        entry: gitleaks dir --redact --ignore-gitleaks-allow --config .gitleaks.toml --no-banner --no-color .
+        language: system
+        pass_filenames: false
+      - id: verify-manifest
+        name: verify ecosystem manifest and packs
+        entry: uv run --no-sync python -m research_harness.cli verify-manifest
+        language: system
+        pass_filenames: false
+      - id: ban-unexpected-scripts
+        name: ban scripts outside allowlisted package/connector/eval/test trees
+        entry: "Scripts are forbidden outside src/research_harness/, connectors/, evals/, and tests/."
+        language: fail
+        files: (?i)\.(py|sh|bash|zsh|js|mjs|cjs|ts|mts|cts|rb|pl)$
+        types: []
+        exclude: ^(src/research_harness/|connectors/|evals/|tests/)
+      - id: ban-non-test-executables
+        name: ban executable files outside tests/
+        entry: "Executable files (mode 100755) are forbidden outside tests/."
+        language: fail
+        types: [executable]
+        exclude: ^tests/
+      - id: ban-unexpected-symlinks
+        name: ban symlinks other than GEMINI.md
+        entry: "Only the allowlisted GEMINI.md -> AGENTS.md symlink is permitted."
+        language: fail
+        types: [symlink]
+        exclude: ^GEMINI\.md$
+  - repo: builtin
+    hooks:
+      - id: check-shebang-scripts-are-executable
+        exclude: ^tests/
