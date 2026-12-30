@@ -1,0 +1,16 @@
+{
+  "schema_version": "research.landscape-rejected-log.v1",
+  "topic_slug": "fda-glp1-oral-landscape",
+  "rejected_candidates": [
+    {
+      "candidate_id": "CAND-REJ-01",
+      "name": "Unreviewed Preprint Compound Oral-GLP1-X",
+      "category": "investigational_candidate",
+      "rejection_class": "unreviewed_preprint",
+      "primary_source_url": "https://clinicaltrials.gov/api/v2/studies?filter.overallStatus=COMPLETED&query.term=oral+GLP-1",
+      "evidence_id": "E-0003",
+      "reason": "Excluded from High GRADE evidence tier per forbid_preprints_as_high_grade policy due to unposted trial results.",
+      "verified_at_utc": "2026-12-30T13:18:00Z"
+    }
+  ]
+}

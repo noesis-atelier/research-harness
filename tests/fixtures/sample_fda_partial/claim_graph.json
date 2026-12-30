@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "2026-12-30T1400Z-fda-glp1-oral-landscape",
+  "brief_sha256": "8ebc2bc52f740efcc775f84f4dd6ed5e1ce05765fab4d6bcb9c35a70d8f7c687",
+  "evidence_ledger_sha256": "3853b722252861277b0af466c964c1530cdc5082ec49a783ae92a01082bdad14",
+  "facet_status": [
+    {
+      "facet_id": "F1_CLINICAL_EFFICACY",
+      "priority": "required",
+      "covered": true,
+      "disconfirm_queries_run": 1,
+      "claim_count": 1,
+      "gap_notes": ""
+    },
+    {
+      "facet_id": "F2_REGULATORY_PATHWAY",
+      "priority": "required",
+      "covered": true,
+      "disconfirm_queries_run": 1,
+      "claim_count": 1,
+      "gap_notes": ""
+    },
+    {
+      "facet_id": "F3_SAFETY_PHARMACOVIGILANCE",
+      "priority": "required",
+      "covered": false,
+      "disconfirm_queries_run": 0,
+      "claim_count": 0,
+      "gap_notes": "Budget ceiling reached before FAERS/shortage queries completed."
+    },
+    {
+      "facet_id": "F4_IP_EXCLUSIVITY",
+      "priority": "optional",
+      "covered": false,
+      "disconfirm_queries_run": 0,
+      "claim_count": 0,
+      "gap_notes": "Deferred to follow-up campaign."
+    }
+  ],
+  "round_metrics": [
+    {
+      "round": 1,
+      "new_claims": 1,
+      "total_claims": 1,
+      "marginal_novelty": 0.64,
+      "rank_kendall_tau": null,
+      "chao1_estimated_recall": null,
+      "safe_zero_yield_streak": 0,
+      "cost_usd": 0.62,
+      "wall_seconds": 21.0
+    },
+    {
+      "round": 2,
+      "new_claims": 1,
+      "total_claims": 2,
+      "marginal_novelty": 0.31,
+      "rank_kendall_tau": null,
+      "chao1_estimated_recall": null,
+      "safe_zero_yield_streak": 0,
+      "cost_usd": 0.54,
+      "wall_seconds": 19.5
+    },
+    {
+      "round": 3,
+      "new_claims": 0,
+      "total_claims": 2,
+      "marginal_novelty": 0.18,
+      "rank_kendall_tau": null,
+      "chao1_estimated_recall": null,
+      "safe_zero_yield_streak": 1,
+      "cost_usd": 0.48,
+      "wall_seconds": 17.2
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "C-0001",
+      "facet_id": "F1_CLINICAL_EFFICACY",
+      "criticality": "critical",
+      "statement": "Pivotal Phase 3 randomized trials and non-retracted meta-analyses support Moderate GRADE glycemic efficacy for oral GLP-1 agonists after a -1 publication-bias downgrade.",
+      "scope_qualifiers": "ClinicalTrials.gov Phase 3 registry and PubMed meta-analysis as of 2026-12-30",
+      "supporting_evidence_ids": [
+        "E-0001",
+        "E-0002"
+      ],
+      "contradicting_evidence_ids": [
+        "E-0003"
+      ],
+      "independent_origin_ids": [
+        "gov:ctgov:oral-glp1-phase3",
+        "acad:pubmed:39881234"
+      ],
+      "effective_independent_sources": 2,
+      "highest_source_tier": 0,
+      "is_tier0_sole_authority": false,
+      "entailment_verdict": "SUPPORTED",
+      "freshness_valid": true,
+      "pit_valid": true,
+      "calibration_confidence": 0.9,
+      "verified_by_model": "gpt-6.3-astra",
+      "verified_by_family": "openai"
+    },
+    {
+      "claim_id": "C-0002",
+      "facet_id": "F2_REGULATORY_PATHWAY",
+      "criticality": "critical",
+      "statement": "Approved oral peptide GLP-1 labeling maintains the thyroid C-cell tumor boxed warning and updated peri-procedural aspiration precautions.",
+      "scope_qualifiers": "openFDA Drugs@FDA NDA213051 and DailyMed SPL",
+      "supporting_evidence_ids": [
+        "E-0004",
+        "E-0005"
+      ],
+      "contradicting_evidence_ids": [],
+      "independent_origin_ids": [
+        "gov:openfda:drugsfda-2026-12",
+        "gov:dailymed:spl-2026-12"
+      ],
+      "effective_independent_sources": 2,
+      "highest_source_tier": 0,
+      "is_tier0_sole_authority": false,
+      "entailment_verdict": "SUPPORTED",
+      "freshness_valid": true,
+      "pit_valid": true,
+      "calibration_confidence": 0.95,
+      "verified_by_model": "gpt-6.3-astra",
+      "verified_by_family": "openai"
+    }
+  ],
+  "decision_lens": "grade_reg_tree_v1",
+  "decision_payload": {
+    "grade_certainty": "Moderate",
+    "open_gaps": [
+      "F3_SAFETY_PHARMACOVIGILANCE",
+      "F4_IP_EXCLUSIVITY"
+    ]
+  }
+}

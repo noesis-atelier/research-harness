@@ -1,0 +1,73 @@
+schema_version = "1.0.0"
+run_id = "2026-12-30T1300Z-tech-incentives-ny-cleantech"
+topic_pack_id = "tech-incentives"
+topic_pack_sha256 = "34df881ef8eeb1414b3522becb754b534d54605f9d518837bcdcd0599c14ae56"
+domain = "tech-incentives"
+query_shape = "set_exhaustive"
+decision_lens = "eligibility_roi_v1"
+as_of_utc = "2026-12-30T13:00:00Z"
+requires_pit = false
+pit_cutoff_utc = ""
+question = "Which federal SBIR/STTR, IRC Sec 41/48E, and NY ESD/NYSERDA clean-tech incentives can a NYC hardware startup legally stack as of Dec 2026?"
+
+[roles]
+researcher_models = ["claude-opus-5-6"]
+verifier_model = "gpt-6.3-astra"
+skeptic_model = "gemini-4-neon"
+arbiter_model = "gpt-6.3-astra"
+same_family_waiver_permitted = false
+cold_start_required = true
+blind_skeptic = true
+
+[thresholds]
+min_required_facet_coverage = 1.0
+min_optional_facet_coverage = 0.85
+max_marginal_novelty = 0.05
+min_consecutive_low_novelty_rounds = 2
+min_chao1_recall = 0.90
+min_disconfirmation_query_ratio = 0.25
+
+[budgets]
+max_rounds = 6
+max_fix_rounds = 2
+max_wall_seconds = 900
+max_cost_usd = 6.0
+max_tool_calls = 120
+
+[compliance]
+zero_scraping_bypass = true
+allow_tier3_for_hypotheses_only = true
+require_stc_clean = true
+mac_broker_ports = 0
+
+[[facets]]
+facet_id = "F1_ELIGIBILITY_STATUTORY"
+title = "Federal SBIR/STTR & IRC Sec 41/48E Eligibility & PFE Gates"
+priority = "required"
+freshness_ttl_hours = 168
+min_source_tier = 0
+depends_on = []
+
+[[facets]]
+facet_id = "F2_STACKING_RECAPTURE"
+title = "Anti-Double-Dipping Wage Exclusions & NY ESD Stacking Caps"
+priority = "required"
+freshness_ttl_hours = 168
+min_source_tier = 0
+depends_on = ["F1_ELIGIBILITY_STATUTORY"]
+
+[[facets]]
+facet_id = "F3_DEADLINES_NET_ROI"
+title = "SAM.gov UEI / NSF Pitch Lead Times & Risk-Adjusted NPV"
+priority = "required"
+freshness_ttl_hours = 48
+min_source_tier = 0
+depends_on = ["F1_ELIGIBILITY_STATUTORY"]
+
+[[facets]]
+facet_id = "F4_ECOSYSTEM_BENCHMARKS"
+title = "Prior Awardee Success Rates & Patent Activity"
+priority = "optional"
+freshness_ttl_hours = 720
+min_source_tier = 1
+depends_on = ["F1_ELIGIBILITY_STATUTORY"]

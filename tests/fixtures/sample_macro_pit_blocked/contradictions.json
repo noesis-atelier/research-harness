@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "2026-12-15T2100Z-macro-pit-cpi-edgar-audit",
+  "skeptic_model": "gemini-4-neon",
+  "skeptic_family": "google",
+  "contradictions": [
+    {
+      "conflict_id": "X-0001",
+      "claim_ids": ["C-0002"],
+      "conflict_type": "temporal",
+      "severity": "critical",
+      "position_a": {
+        "summary": "Pre-cutoff ALFRED vintage E-0003 reflects information causally observable on 2026-12-15T21:00:00Z.",
+        "steelman_argument": "Pinning realtime_end=2026-12-15 preserves strict Point-in-Time auditability.",
+        "evidence_ids": ["E-0003", "E-0005"],
+        "highest_source_tier": 0
+      },
+      "position_b": {
+        "summary": "Unpinned ALFRED query E-0004 leaked post-cutoff 2026-12-18 revised observations into the run ledger.",
+        "steelman_argument": "Any post-cutoff observation invalidates PIT causal integrity and requires immediate P0 BLOCKED termination.",
+        "evidence_ids": ["E-0004"],
+        "highest_source_tier": 0
+      },
+      "disconfirmation_query_ids": ["Q-0004", "Q-0005"],
+      "status": "UNRESOLVED_DISAGREEMENT",
+      "resolution_basis": "G7 PIT causal wall violated by E-0004 (published 2026-12-18 > cutoff 2026-12-15); run fail-closed BLOCKED.",
+      "decision_sensitivity_impact": "Run verdict is invalid until E-0004 is purged and re-run with strict realtime_end pinning.",
+      "suppressed": false
+    }
+  ]
+}

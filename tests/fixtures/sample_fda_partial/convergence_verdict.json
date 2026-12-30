@@ -1,0 +1,74 @@
+{
+  "schema_version": "research.convergence-verdict.v1",
+  "run_id": "2026-12-30T1400Z-fda-glp1-oral-landscape",
+  "topic_pack_id": "fda-biomed",
+  "domain": "fda-biomed",
+  "decision_lens": "grade_reg_tree_v1",
+  "terminal_state": "PARTIALLY_CONVERGED",
+  "requires_pit": false,
+  "mac_broker_ports": 0,
+  "zero_scraping_bypass": true,
+  "stc_leak_count": 0,
+  "facets": {
+    "required_total": 3,
+    "required_covered": 2,
+    "optional_total": 1,
+    "optional_covered": 0
+  },
+  "stopping": {
+    "rounds_completed": 3,
+    "max_rounds": 3,
+    "delta_i_history": [
+      0.64,
+      0.31,
+      0.18
+    ],
+    "kendall_tau": null,
+    "chao1_recall": null,
+    "safe_zero_yield_streak": 1,
+    "budget_exhausted": false
+  },
+  "grounding": {
+    "critical_claims_total": 2,
+    "critical_claims_triangulated": 2,
+    "tier3_only_critical_claims": 0,
+    "provenance_cycles": 0,
+    "disconfirmation_query_ratio": 0.4,
+    "required_facets_with_disconfirmation": 2,
+    "citation_precision_fact": 1.0,
+    "strict_hallucination_rate": 0.0,
+    "necessary_fact_recall": 1.0,
+    "unlinked_report_claims": 0
+  },
+  "contradictions": {
+    "suppressed": 0,
+    "unresolved_critical": 0,
+    "total": 1
+  },
+  "freshness": {
+    "ttl_violations": 0,
+    "pit_enforced": true,
+    "pit_violations": 0
+  },
+  "review": {
+    "researcher_families": [
+      "anthropic"
+    ],
+    "verifier_family": "openai",
+    "skeptic_family": "google",
+    "arbiter_family": "openai",
+    "same_family_waiver_permitted": false,
+    "cold_start": true,
+    "blind_skeptic": true,
+    "fix_rounds": 0,
+    "p0": 0,
+    "p1": 1
+  },
+  "artifact_sha256": {
+    "brief": "8ebc2bc52f740efcc775f84f4dd6ed5e1ce05765fab4d6bcb9c35a70d8f7c687",
+    "evidence_ledger": "3853b722252861277b0af466c964c1530cdc5082ec49a783ae92a01082bdad14",
+    "claim_graph": "522b96a22da74adee6f4bb8fdfbc6814d9578ff19c0d8bd6db41554171667e67",
+    "contradictions": "8880fe55a408a114cbf84e074094007933a15cbc553e0fc66be0d066da3ce071",
+    "convergence_report": "c79c4bb859de271104d92c72c6bddb9242e210b74e0395d98a84661a7fde9326"
+  }
+}

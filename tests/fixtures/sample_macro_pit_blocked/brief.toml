@@ -1,0 +1,64 @@
+schema_version = "1.0.0"
+run_id = "2026-12-15T2100Z-macro-pit-cpi-edgar-audit"
+topic_pack_id = "macro-public-filings"
+topic_pack_sha256 = "27dd14c49fc30c1cafd47e98a10bef667ed83eb885a6c69d30a46c3f7be88e43"
+domain = "macro-public-filings"
+query_shape = "falsifiable_hypothesis"
+decision_lens = "pit_falsification_v1"
+as_of_utc = "2026-12-15T21:00:00Z"
+requires_pit = true
+pit_cutoff_utc = "2026-12-15T21:00:00Z"
+question = "Point-in-Time audit (as of 2026-12-15T21:00:00Z) of US Treasury fiscal issuance, ALFRED CPI vintages, and SEC EDGAR Form 8-K restatement disclosures."
+
+[roles]
+researcher_models = ["claude-opus-5-6"]
+verifier_model = "gpt-6.3-astra"
+skeptic_model = "gemini-4-neon"
+arbiter_model = "gpt-6.3-astra"
+same_family_waiver_permitted = false
+cold_start_required = true
+blind_skeptic = true
+
+[thresholds]
+min_required_facet_coverage = 1.0
+min_optional_facet_coverage = 0.85
+max_marginal_novelty = 0.05
+min_consecutive_low_novelty_rounds = 2
+min_disconfirmation_query_ratio = 0.25
+
+[budgets]
+max_rounds = 6
+max_fix_rounds = 2
+max_wall_seconds = 900
+max_cost_usd = 6.0
+max_tool_calls = 120
+
+[compliance]
+zero_scraping_bypass = true
+allow_tier3_for_hypotheses_only = true
+require_stc_clean = true
+mac_broker_ports = 0
+
+[[facets]]
+facet_id = "F1_PRIMARY_FILINGS_PIT"
+title = "SEC EDGAR Acceptance-Timestamped 10-Q/8-K Filings"
+priority = "required"
+freshness_ttl_hours = 72
+min_source_tier = 0
+depends_on = []
+
+[[facets]]
+facet_id = "F2_MACRO_VINTAGES_PIT"
+title = "ALFRED/BLS/Treasury Point-in-Time Macro Vintages"
+priority = "required"
+freshness_ttl_hours = 72
+min_source_tier = 0
+depends_on = []
+
+[[facets]]
+facet_id = "F3_DISCONFIRMATION_REVISIONS"
+title = "Restatements & Vintage Revision Lookahead Screen"
+priority = "required"
+freshness_ttl_hours = 72
+min_source_tier = 0
+depends_on = ["F1_PRIMARY_FILINGS_PIT", "F2_MACRO_VINTAGES_PIT"]

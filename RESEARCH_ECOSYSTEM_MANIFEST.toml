@@ -129,3 +129,12 @@ embedded_cypher_graph = { package = "ladybug>=0.24.1", spdx = "MIT", trigger = "
 rdf_star_ontology_store = { package = "pyoxigraph>=0.5.14", spdx = "MIT OR Apache-2.0", trigger = "w3c_provo_or_biomed_sparql_ontology" }
 multi_user_postgres_graph = { packages = ["pgvector>=1.0.0", "apache-age>=1.8.0-rc0"], spdx = "PostgreSQL AND Apache-2.0", trigger = "shared_multi_user_postgres_scaling" }
 non_python_mcp_tls_replay = { package = "mitmproxy>=12.3.2", spdx = "MIT", trigger = "ts_or_go_mcp_offline_cassette_capture" }
+
+[topic_isolation]
+schema_version = "research.topic-workspace.v1"
+template_dir = "topics/_template"
+public_hub_working_topics_gitignored = true
+airgapped_chmod = "0700"
+policy = "policy/topic_isolation.rego"
+sota_radar_workflow = ".github/workflows/sota-radar.yml"
+sota_radar_schedule = "0 6 * * 1"

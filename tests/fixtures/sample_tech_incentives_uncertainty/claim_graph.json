@@ -1,0 +1,171 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "2026-12-30T1300Z-tech-incentives-ny-cleantech",
+  "brief_sha256": "c34abf187ed1a0e8de86b7223b52c4bcbe1d4d0806c0a259bd708614ab8bde5b",
+  "evidence_ledger_sha256": "d70a5890770ac98fe40926b78a7c3090328b53775f0f192715d3db053c7da307",
+  "facet_status": [
+    {
+      "facet_id": "F1_ELIGIBILITY_STATUTORY",
+      "priority": "required",
+      "covered": true,
+      "disconfirm_queries_run": 1,
+      "claim_count": 1,
+      "gap_notes": ""
+    },
+    {
+      "facet_id": "F2_STACKING_RECAPTURE",
+      "priority": "required",
+      "covered": true,
+      "disconfirm_queries_run": 1,
+      "claim_count": 1,
+      "gap_notes": ""
+    },
+    {
+      "facet_id": "F3_DEADLINES_NET_ROI",
+      "priority": "required",
+      "covered": true,
+      "disconfirm_queries_run": 1,
+      "claim_count": 1,
+      "gap_notes": ""
+    },
+    {
+      "facet_id": "F4_ECOSYSTEM_BENCHMARKS",
+      "priority": "optional",
+      "covered": true,
+      "disconfirm_queries_run": 0,
+      "claim_count": 0,
+      "gap_notes": ""
+    }
+  ],
+  "round_metrics": [
+    {
+      "round": 1,
+      "new_claims": 2,
+      "total_claims": 2,
+      "marginal_novelty": 0.58,
+      "rank_kendall_tau": null,
+      "chao1_estimated_recall": 0.78,
+      "safe_zero_yield_streak": 0,
+      "cost_usd": 0.45,
+      "wall_seconds": 19.0
+    },
+    {
+      "round": 2,
+      "new_claims": 1,
+      "total_claims": 3,
+      "marginal_novelty": 0.04,
+      "rank_kendall_tau": null,
+      "chao1_estimated_recall": 0.92,
+      "safe_zero_yield_streak": 1,
+      "cost_usd": 0.38,
+      "wall_seconds": 15.1
+    },
+    {
+      "round": 3,
+      "new_claims": 0,
+      "total_claims": 3,
+      "marginal_novelty": 0.02,
+      "rank_kendall_tau": null,
+      "chao1_estimated_recall": 0.94,
+      "safe_zero_yield_streak": 2,
+      "cost_usd": 0.22,
+      "wall_seconds": 9.4
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "C-0001",
+      "facet_id": "F1_ELIGIBILITY_STATUTORY",
+      "criticality": "critical",
+      "statement": "US-owned NYC clean-tech hardware startups under 500 employees qualify for NSF SBIR Phase I up to $305,000 subject to P.L. 119-83 foreign-risk due diligence.",
+      "scope_qualifiers": "NSF FY2026 SBIR solicitation and Federal Register foreign-risk directive",
+      "supporting_evidence_ids": [
+        "E-0001",
+        "E-0002"
+      ],
+      "contradicting_evidence_ids": [],
+      "independent_origin_ids": [
+        "gov:nsf:sbir-2026-solicitation",
+        "gov:fedreg:sbir-pl-119-83"
+      ],
+      "effective_independent_sources": 2,
+      "highest_source_tier": 0,
+      "is_tier0_sole_authority": false,
+      "entailment_verdict": "SUPPORTED",
+      "freshness_valid": true,
+      "pit_valid": true,
+      "calibration_confidence": 0.95,
+      "verified_by_model": "gpt-6.3-astra",
+      "verified_by_family": "openai"
+    },
+    {
+      "claim_id": "C-0002",
+      "facet_id": "F2_STACKING_RECAPTURE",
+      "criticality": "critical",
+      "statement": "IRC Sec 41(d)(4)(H) funded-research wage exclusions and NY ESD Excelsior 50% federal-credit caps require segregated payroll pools when stacking federal and state incentives.",
+      "scope_qualifiers": "26 USC Sec 41 and NY ESD Excelsior 2026 stacking guidance; Sec 48E PFE final rules pending (X-0001)",
+      "supporting_evidence_ids": [
+        "E-0004",
+        "E-0005"
+      ],
+      "contradicting_evidence_ids": [
+        "E-0003"
+      ],
+      "independent_origin_ids": [
+        "gov:uscode:26-usc-41",
+        "gov:ny-esd:excelsior-rules-2026"
+      ],
+      "effective_independent_sources": 2,
+      "highest_source_tier": 0,
+      "is_tier0_sole_authority": false,
+      "entailment_verdict": "SUPPORTED",
+      "freshness_valid": true,
+      "pit_valid": true,
+      "calibration_confidence": 0.93,
+      "verified_by_model": "gpt-6.3-astra",
+      "verified_by_family": "openai"
+    },
+    {
+      "claim_id": "C-0003",
+      "facet_id": "F3_DEADLINES_NET_ROI",
+      "criticality": "critical",
+      "statement": "SAM.gov UEI validation (2-4 weeks) and NSF Project Pitch review (3-4 weeks) gate federal submissions while legacy NYSERDA PON 4820 is closed.",
+      "scope_qualifiers": "GSA SAM.gov lead-time notice and NYSERDA Dec 2026 PON status",
+      "supporting_evidence_ids": [
+        "E-0006",
+        "E-0007"
+      ],
+      "contradicting_evidence_ids": [],
+      "independent_origin_ids": [
+        "gov:gsa:sam-uei-2026",
+        "gov:nyserda:pon-schedule-2026"
+      ],
+      "effective_independent_sources": 2,
+      "highest_source_tier": 0,
+      "is_tier0_sole_authority": false,
+      "entailment_verdict": "SUPPORTED",
+      "freshness_valid": true,
+      "pit_valid": true,
+      "calibration_confidence": 0.96,
+      "verified_by_model": "gpt-6.3-astra",
+      "verified_by_family": "openai"
+    }
+  ],
+  "decision_lens": "eligibility_roi_v1",
+  "decision_payload": {
+    "eligible_programs": [
+      "NSF SBIR Phase I",
+      "NY ESD Excelsior R&D",
+      "IRC Sec 41 Payroll Offset"
+    ],
+    "uncertainty_matrix": [
+      {
+        "conflict_id": "X-0001",
+        "npv_swing_pct": -38
+      }
+    ],
+    "exclusions": [
+      "NYSERDA PON 4820 (closed)"
+    ]
+  }
+}

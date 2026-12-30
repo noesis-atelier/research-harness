@@ -1,0 +1,16 @@
+{
+  "schema_version": "research.landscape-rejected-log.v1",
+  "topic_slug": "tech-incentives-ny-cleantech",
+  "rejected_candidates": [
+    {
+      "candidate_id": "CAND-REJ-01",
+      "name": "NYSERDA PON 4820 Legacy Hardware Track",
+      "category": "state_grant",
+      "rejection_class": "closed_solicitation",
+      "primary_source_url": "https://data.ny.gov/resource/nyserda-pon-2026.json",
+      "evidence_id": "E-0007",
+      "reason": "Solicitation closed to new FY2026/FY2027 applicants; superseded by rolling cost-share hardware tracks.",
+      "verified_at_utc": "2026-12-30T12:28:00Z"
+    }
+  ]
+}

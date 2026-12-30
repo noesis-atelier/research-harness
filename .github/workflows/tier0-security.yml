@@ -34,4 +34,7 @@ jobs:
         src/research_harness/cli.py
         connectors/__init__.py
         connectors/compliant_http.py
+        connectors/landscape_pipeline.py
+        connectors/sota_radar.py
+        connectors/topic_workspace.py
         evals/inspect_convergence_eval.py

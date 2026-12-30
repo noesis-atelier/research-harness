@@ -89,6 +89,15 @@ jobs:
           opa eval --fail --data policy/convergence_gate.rego --input tests/fixtures/sample_nyc_converged/convergence_verdict.json 'data.research.convergence.allow == true'
           uv run --no-sync python -m research_harness.cli eval-verdict tests/fixtures/sample_nyc_converged/convergence_verdict.json
 
+      - name: Verify template topic workspace isolation (OPA)
+        run: uv run --no-sync python -m connectors.topic_workspace verify --root . topics/_template
+
+      - name: Run continuous SOTA & SPDX radar audit
+        run: uv run --no-sync python -m connectors.sota_radar --root .
+
+      - name: Run offline multi-domain landscape convergence eval
+        run: uv run --no-sync python evals/inspect_convergence_eval.py
+
       - name: Strict Zensical documentation build
         run: uv run --no-sync zensical build --clean --strict
 

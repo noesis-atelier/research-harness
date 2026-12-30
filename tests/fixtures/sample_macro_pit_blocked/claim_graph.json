@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "2026-12-15T2100Z-macro-pit-cpi-edgar-audit",
+  "brief_sha256": "1817e49f50b7a8a4a67f78b031e4b78f96bc3520df51d8fa12ca7e3e11e95c77",
+  "evidence_ledger_sha256": "e530443792fe96694472c2502ae5426952370788897b22d118c600423d006461",
+  "facet_status": [
+    {
+      "facet_id": "F1_PRIMARY_FILINGS_PIT",
+      "priority": "required",
+      "covered": true,
+      "disconfirm_queries_run": 0,
+      "claim_count": 1,
+      "gap_notes": ""
+    },
+    {
+      "facet_id": "F2_MACRO_VINTAGES_PIT",
+      "priority": "required",
+      "covered": true,
+      "disconfirm_queries_run": 1,
+      "claim_count": 1,
+      "gap_notes": "PIT violation on E-0004"
+    },
+    {
+      "facet_id": "F3_DISCONFIRMATION_REVISIONS",
+      "priority": "required",
+      "covered": true,
+      "disconfirm_queries_run": 1,
+      "claim_count": 0,
+      "gap_notes": ""
+    }
+  ],
+  "round_metrics": [
+    {
+      "round": 1,
+      "new_claims": 1,
+      "total_claims": 1,
+      "marginal_novelty": 0.55,
+      "rank_kendall_tau": null,
+      "chao1_estimated_recall": null,
+      "safe_zero_yield_streak": 0,
+      "cost_usd": 0.3,
+      "wall_seconds": 12.0
+    },
+    {
+      "round": 2,
+      "new_claims": 1,
+      "total_claims": 2,
+      "marginal_novelty": 0.25,
+      "rank_kendall_tau": null,
+      "chao1_estimated_recall": null,
+      "safe_zero_yield_streak": 0,
+      "cost_usd": 0.28,
+      "wall_seconds": 11.0
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "C-0001",
+      "facet_id": "F1_PRIMARY_FILINGS_PIT",
+      "criticality": "critical",
+      "statement": "Pre-cutoff SEC EDGAR filings and Daily Treasury Statement cash balances satisfied acceptance-timestamp bounds as of 2026-12-15T21:00:00Z.",
+      "scope_qualifiers": "SEC EDGAR acceptanceDateTime and Treasury DTS record_date <= 2026-12-15",
+      "supporting_evidence_ids": [
+        "E-0001",
+        "E-0002"
+      ],
+      "contradicting_evidence_ids": [],
+      "independent_origin_ids": [
+        "gov:sec-edgar:2026-12-14-submissions",
+        "gov:treasury:dts-2026-12-15"
+      ],
+      "effective_independent_sources": 2,
+      "highest_source_tier": 0,
+      "is_tier0_sole_authority": false,
+      "entailment_verdict": "SUPPORTED",
+      "freshness_valid": true,
+      "pit_valid": true,
+      "calibration_confidence": 0.96,
+      "verified_by_model": "gpt-6.3-astra",
+      "verified_by_family": "openai"
+    },
+    {
+      "claim_id": "C-0002",
+      "facet_id": "F2_MACRO_VINTAGES_PIT",
+      "criticality": "critical",
+      "statement": "ALFRED CPIAUCSL retrieval included post-cutoff 2026-12-18 revised observations (E-0004), breaching the G7 PIT causal wall.",
+      "scope_qualifiers": "ALFRED CPIAUCSL audit against pit_cutoff_utc 2026-12-15T21:00:00Z",
+      "supporting_evidence_ids": [
+        "E-0003",
+        "E-0005"
+      ],
+      "contradicting_evidence_ids": [
+        "E-0004"
+      ],
+      "independent_origin_ids": [
+        "gov:alfred:cpiaucsl-2026-12-15",
+        "gov:bls:cpi-revisions-2026-12-15"
+      ],
+      "effective_independent_sources": 2,
+      "highest_source_tier": 0,
+      "is_tier0_sole_authority": false,
+      "entailment_verdict": "SUPPORTED",
+      "freshness_valid": true,
+      "pit_valid": false,
+      "calibration_confidence": 0.99,
+      "verified_by_model": "gpt-6.3-astra",
+      "verified_by_family": "openai"
+    }
+  ],
+  "decision_lens": "pit_falsification_v1",
+  "decision_payload": {
+    "pit_causal_wall_status": "VIOLATED",
+    "contaminated_evidence_ids": [
+      "E-0004"
+    ]
+  }
+}

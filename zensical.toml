@@ -10,7 +10,9 @@ nav = [
   { "Overview" = "index.md" },
   { "Architecture" = "ARCHITECTURE.md" },
   { "Convergence Protocol" = "CONVERGENCE_PROTOCOL.md" },
+  { "Landscape Convergence" = "LANDSCAPE_CONVERGENCE.md" },
   { "Domain Packs" = "DOMAIN_PACKS.md" },
+  { "Eval Baseline" = "EVAL_BASELINE.md" },
   {
     "Bounded MADR 4.0 ADRs (1..8)" = [
       { "ADR Catalog" = "adr/CATALOG.md" },
@@ -18,6 +20,7 @@ nav = [
       { "ADR-0002: Deterministic Manifest & SPDX Firewall" = "adr/ADR-0002-deterministic-manifest-and-spdx-osi-firewall.md" },
       { "ADR-0003: Convergence FSM & OPA Verdict Gates" = "adr/ADR-0003-convergence-state-machine-and-opa-verdict-gates.md" },
       { "ADR-0004: Compliant Connectors & ADR-0002 Isolation" = "adr/ADR-0004-compliant-primary-source-connectors-and-adr0002-isolation.md" },
+      { "ADR-0005: Per-Topic Isolation & Landscape Convergence" = "adr/ADR-0005-per-topic-isolation-and-landscape-convergence.md" },
     ]
   },
 ]
