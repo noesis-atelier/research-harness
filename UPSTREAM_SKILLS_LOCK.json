@@ -29,9 +29,76 @@
     }
   ],
   "agents_count": 3,
-  "generated_at_utc": "2026-12-30T07:20:00Z",
+  "generated_at_utc": "2026-12-31T02:20:14Z",
+  "lock_sha256": "4124ceac4e742e95cd2b0bccaf819519456d82875a69fa3880b6b762a2d62b42",
   "policy": "UPSTREAM_FIRST_ZERO_OVERLAP_VERIFIED_SKILLS",
   "schema": "sota.upstream-skills-lock.v2",
-  "skills": [],
-  "skills_count": 0
+  "skills": [
+    {
+      "keywords": [
+        "adversarial",
+        "red-team",
+        "skeptic",
+        "disconfirmation",
+        "contradictions",
+        "breaker"
+      ],
+      "license": "MIT",
+      "origin": "REPO_LOCAL_CANONICAL",
+      "skill": "adversarial-red-team",
+      "skill_sha256": "ecee8096eb7e998a93b113d3dcbacbcf5de56d6961a1ce366b3d7ed1a83c4ced",
+      "source_rel_path": ".agents/skills/adversarial-red-team/SKILL.md"
+    },
+    {
+      "keywords": [
+        "landscape",
+        "convergence",
+        "mece",
+        "chao1",
+        "rejected-log",
+        "opa",
+        "isolation"
+      ],
+      "license": "MIT",
+      "origin": "REPO_LOCAL_CANONICAL",
+      "skill": "landscape-convergence",
+      "skill_sha256": "f9d93fb56a7c6f114cd80043fed1a5244f026f3e8ccdffc6d51476a4987b7f7f",
+      "source_rel_path": ".agents/skills/landscape-convergence/SKILL.md"
+    },
+    {
+      "keywords": [
+        "nyc",
+        "service-tech",
+        "socrata",
+        "mta",
+        "usda",
+        "ifixit",
+        "incentives",
+        "pareto"
+      ],
+      "license": "MIT",
+      "origin": "REPO_LOCAL_CANONICAL",
+      "skill": "nyc-service-tech-research",
+      "skill_sha256": "f5fccba27d6418b6e1e1f1b4c9024e8294a4c1f62ececc507d20cd084a3e6d0d",
+      "source_rel_path": ".agents/skills/nyc-service-tech-research/SKILL.md"
+    },
+    {
+      "keywords": [
+        "provenance",
+        "warc",
+        "docling",
+        "langextract",
+        "lettucedetect",
+        "lancedb",
+        "duckdb",
+        "prov"
+      ],
+      "license": "MIT",
+      "origin": "REPO_LOCAL_CANONICAL",
+      "skill": "primary-source-verification",
+      "skill_sha256": "ffcdab6f493bf60c63789b3607b88428004dd2578b95c5a31e8212714601db4e",
+      "source_rel_path": ".agents/skills/primary-source-verification/SKILL.md"
+    }
+  ],
+  "skills_count": 4
 }
