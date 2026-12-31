@@ -11,7 +11,9 @@ Canonical AAIF SSOT across 7 runtimes (Antigravity, Codex, Claude Code via `CLAU
 
 ## Commands
 ```bash
-just check           # lint + policy + security + docs + manifest + pytest
-just seal            # seal RESEARCH_ECOSYSTEM_MANIFEST.lock.json
-prek run --all-files # local pre-commit gate parity
+just arm                       # R1-R5 + vault + doctor
+just start-topic <d> <s> "<q>" # init+MCP+OPA+index
+just check                     # all gates + pytest
+just seal                      # seal manifest lock
+prek run --all-files           # pre-commit parity
 ```

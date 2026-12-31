@@ -43,6 +43,22 @@ seal:
 sync:
     uv sync --locked --all-groups --no-progress
 
+# Arm all locked R1-R5 SOTA extras, auto-link sibling research-vault, and verify doctor.
+arm:
+    uv sync --locked --all-groups --extra agents --extra extraction --extra verification --extra evidence --extra evals --no-progress
+    if [ -f ../research-vault/research-vault.local.toml.example ] && [ ! -f .research-vault.local.toml ]; then cp ../research-vault/research-vault.local.toml.example .research-vault.local.toml; fi
+    just doctor
+
+# One-command isolated topic bootstrap: init -> render-mcp -> verify OPA isolation -> index lakehouse.
+start-topic domain slug question="Define landscape question":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    TOPIC_DIR="$(uv run --no-sync python -m connectors.topic_workspace init --root . --domain "{{domain}}" --slug "{{slug}}" --question "{{question}}" | uv run --no-sync python -c 'import json, sys; print(json.load(sys.stdin)["topic_dir"])')"
+    just render-mcp "$TOPIC_DIR"
+    just verify-topic "$TOPIC_DIR"
+    just index-topic "$TOPIC_DIR"
+    echo "READY: $TOPIC_DIR"
+
 sync-workers:
     uv run --no-sync python -m research_harness.cli sync-workers
 
