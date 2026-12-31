@@ -120,11 +120,16 @@ def _write_warc(wp: Path, url: str, dt: str, st: int, ct: str, body: bytes, sha:
         with wp.open("wb") as fh:
             hs = [("Content-Type", ct), ("Content-Length", str(len(body)))]
             h = sh.StatusAndHeaders(f"{st} OK", hs, protocol="HTTP/1.1")
-            w = ww.WARCWriter(fh, gzip=True)
+            w = ww.WARCWriter(fh, gzip=True, warc_version="WARC/1.1")
             wh = {"WARC-Date": dt, "WARC-Payload-Digest": f"sha256:{sha}"}
             w.write_record(
                 w.create_warc_record(
-                    url, "response", io.BytesIO(body), http_headers=h, warc_headers_dict=wh
+                    url,
+                    "response",
+                    io.BytesIO(body),
+                    length=len(body),
+                    http_headers=h,
+                    warc_headers_dict=wh,
                 )
             )
         return "warcio"
